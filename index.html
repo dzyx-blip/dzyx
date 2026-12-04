@@ -1,0 +1,3129 @@
+<!doctype html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>DZYX Apps — Katalog & Dokumentasi Karya APK</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- GSAP & Lenis Smooth Scroll CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            bgBase: '#0a0b0e',
+            bgNav: '#0f1218',
+            bgCard: '#12151c',
+            bgCardHover: '#171b24',
+            bgSurface: '#1a1f2b',
+            brandBlue: '#2563eb',
+            brandCyan: '#38bdf8',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style id="app-style">
+    :root {
+      --bg-base: #0a0b0e;
+      --bg-nav: #0f1218;
+      --bg-card: #12151c;
+      --border-subtle: rgba(255, 255, 255, 0.07);
+      --border-active: rgba(56, 189, 248, 0.45);
+      --accent-blue: #2563eb;
+      --accent-cyan: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html.lenis, html.lenis body {
+      height: auto;
+    }
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+    .lenis.lenis-smooth [data-lenis-prevent] {
+      overscroll-behavior: contain;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0b0e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e2433;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2563eb;
+    }
+
+    /* Button Micro-interactions & Ripple */
+    .btn-motion {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.25s ease,
+                  background-color 0.2s ease,
+                  border-color 0.2s ease;
+      user-select: none;
+    }
+    .btn-motion:hover {
+      transform: translateY(-2px);
+    }
+    .btn-motion:active {
+      transform: scale(0.95) translateY(0);
+    }
+    .btn-glow-blue:hover {
+      box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.55), 0 0 0 1px rgba(56, 189, 248, 0.4);
+    }
+    .btn-glow-subtle:hover {
+      box-shadow: 0 6px 20px -6px rgba(56, 189, 248, 0.25);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    .ripple-wave {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      animation: rippleAnim 0.6s linear;
+      background-color: rgba(255, 255, 255, 0.3);
+      pointer-events: none;
+    }
+    @keyframes rippleAnim {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    /* App Card Hover & Subtle Sheen */
+    .app-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #131720 0%, #10131a 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease,
+                  box-shadow 0.32s ease,
+                  background 0.3s ease;
+    }
+    .app-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        105deg,
+        transparent 20%,
+        rgba(56, 189, 248, 0.08) 50%,
+        transparent 80%
+      );
+      transform: skewX(-20deg);
+      transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .app-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.48);
+      box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.75),
+                  0 0 22px -6px rgba(37, 99, 235, 0.32);
+    }
+    .app-card:hover::before {
+      left: 160%;
+    }
+    .app-card:active {
+      transform: scale(0.985) translateY(-1px);
+    }
+    .app-card:hover .app-icon-box {
+      transform: scale(1.05);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    .app-icon-box {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
+
+    /* Skeleton Shimmer Animation */
+    .skeleton-box {
+      position: relative;
+      overflow: hidden;
+      background-color: #181c26;
+      border-radius: 10px;
+    }
+    .skeleton-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(56, 189, 248, 0.07) 45%,
+        rgba(255, 255, 255, 0.11) 50%,
+        rgba(56, 189, 248, 0.07) 55%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      animation: shimmerWave 1.45s infinite ease-in-out;
+    }
+    @keyframes shimmerWave {
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    /* Sliding Tab Indicator */
+    .tab-indicator {
+      position: absolute;
+      bottom: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      border-radius: 999px 999px 0 0;
+      box-shadow: 0 -2px 12px rgba(56, 189, 248, 0.65);
+      transition: left 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Screenshot horizontal snap */
+    .shots-scroll {
+      scrollbar-width: thin;
+      scroll-snap-type: x mandatory;
+    }
+    .shots-scroll > img {
+      scroll-snap-align: start;
+    }
+
+    /* Slide-out Drawer Backdrop & Panel */
+    .drawer-backdrop {
+      transition: opacity 0.3s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Accordion smooth collapse */
+    .acc-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .acc-body.open {
+      grid-template-rows: 1fr;
+    }
+    .acc-inner {
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white pb-24 sm:pb-16">
+  <div id="app"></div>
+
+  <script type="application/json" id="data">
+  {
+    "apps": [
+      {
+        "id": "kxyz-asisten",
+        "name": "DZYX Asisten",
+        "dev": "DZYX Dev",
+        "rating": "",
+        "reviews": "0",
+        "category": "TOOLS",
+        "tag": "Panel alat melayang untuk Android, muncul dari tepi layar di atas aplikasi apa pun.",
+        "pkg": "id.kxyz.asisten",
+        "version": "1.0",
+        "date": "2026-12-04",
+        "size": "16 MB",
+        "min": "Android 7.0+",
+        "status": "Rilis",
+        "desc": "DZYX Asisten adalah panel alat melayang. Semua alat favorit muncul dari tepi layar tanpa berpindah aplikasi.\n\nTersedia dua versi: Full (dengan Auto Click dan Screenshot tanpa dialog lewat Aksesibilitas) dan Lite (tanpa izin Aksesibilitas).",
+        "features": [
+          "Screenshot sekali ketuk",
+          "Record layar, dengan atau tanpa mikrofon",
+          "Salin teks dari layar: tahan lalu geser untuk memilih",
+          "Terjemah teks di layar per paragraf, bisa ditimpa",
+          "Gambar ke teks (OCR) tanpa internet",
+          "Draw: coret langsung di atas layar",
+          "Auto click (versi Full)",
+          "Jam dan alarm dengan nada sendiri plus getar",
+          "Browser kecil yang melayang"
+        ],
+        "log": [
+          { "d": "2026-12-04", "n": "Alarm: unggah nada sendiri, pola getar, tombol Coba" },
+          { "d": "2026-12-03", "n": "Rekam layar langsung mulai, tombol Rec + Mic, tombol merah berhenti" },
+          { "d": "2026-12-02", "n": "Terjemahan per paragraf, pilih teks manual dengan gagang" }
+        ],
+        "links": [],
+        "shots": [],
+        "icon": ""
+      }
+    ]
+  }
+  </script>
+
+  <script id="app-script">
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'kxyz_apps_catalog_v2';
+      var LANG_KEY = 'kxyz_apps_lang_v1';
+      var ADMIN_KEY = 'kxyz_admin_session_v1';
+      // PIN pemilik disimpan sebagai hash (bukan teks biasa)
+      var PIN_HASH = 2058214769610378;
+      function pinHash(str) {
+        var h1 = 0xdeadbeef, h2 = 0x41c6ce57, ch;
+        str = 'dzyx|' + str;
+        for (var i = 0; i < str.length; i++) {
+          ch = str.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 2654435761);
+          h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507);
+        h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507);
+        h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+      }
+      // Jalur rahasia: ketuk tulisan Menu 10x dalam 2 detik
+      var secretTaps = 0, secretTimer = null;
+      var pinFails = 0, pinLockUntil = 0;
+
+      // Default Brand Logo (SVG Data URI)
+      var LOGO_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">' +
+        '<rect width="80" height="80" rx="20" fill="#131926"/>' +
+        '<rect x="2" y="2" width="76" height="76" rx="18" stroke="#2563eb" stroke-opacity="0.5" stroke-width="2.5"/>' +
+        '<path d="M24 22H33V37L48 22H59L42 39L60 58H49L33 41V58H24V22Z" fill="url(#g)"/>' +
+        '<circle cx="56" cy="24" r="4" fill="#38bdf8"/>' +
+        '<defs><linearGradient id="g" x1="24" y1="22" x2="60" y2="58" gradientUnits="userSpaceOnUse">' +
+        '<stop stop-color="#38bdf8"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>' +
+        '</svg>'
+      );
+
+      // Parse initial data & merge with localStorage
+      var state = { apps: [] };
+      try {
+        var dataEl = document.getElementById('data');
+        var raw = dataEl ? JSON.parse(dataEl.textContent) : null;
+        if (raw && Array.isArray(raw.apps)) state = raw;
+      } catch (e) {
+        state = { apps: [] };
+      }
+
+      try {
+        var saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          var parsedSaved = JSON.parse(saved);
+          if (parsedSaved && Array.isArray(parsedSaved.apps) && parsedSaved.apps.length > 0) {
+            // Migrasi nama merek DZYX -> DZYX pada data lama (id & package tidak diubah)
+            parsedSaved.apps.forEach(function (a) {
+              // Hapus angka rating bawaan lama (palsu): 4.9/128, 5.0/128, 5.0/1
+              if ((a.reviews === '128' && (a.rating === '4.9' || a.rating === '5.0')) || (a.reviews === '1' && a.rating === '5.0')) {
+                a.rating = '';
+                a.reviews = '0';
+              }
+              ['name', 'dev', 'tag', 'desc'].forEach(function (k) {
+                if (typeof a[k] === 'string') a[k] = a[k].replace(/DZYX/g, 'DZYX').replace(/DZYX/g, 'DZYX');
+              });
+            });
+            state = parsedSaved;
+          }
+        }
+      } catch (e) { /* abaikan */ }
+
+      // App & UI States
+      var appEl = document.getElementById('app');
+      var isOwner = localStorage.getItem(ADMIN_KEY) === '1';
+      var publisher = null;
+      var editing = null;
+      var busy = false;
+      var lang = localStorage.getItem(LANG_KEY) || 'ID';
+      var currentView = 'apps'; // 'apps' | 'search' | 'tools' | 'user'
+      var activeTab = 'apps';   // 'apps' | 'status' | 'dev'
+      var statusFilter = 'ALL';
+      var searchCatFilter = 'SEMUA';
+      var searchQuery = '';
+      var drawerOpen = false;
+      var loginModalOpen = false;
+      var activeToolModal = null;
+      var toolState = {
+        loading: false,
+        platform: null,
+        url: '',
+        result: null,
+        error: null
+      };
+      // Pesan/request pengunjung. Jika REQUEST_ENDPOINT diisi (mis. URL Google Apps Script / layanan form),
+      // setiap pesan juga dikirim ke sana sebagai JSON {id,type,name,contact,text,ts}.
+      var REQUEST_ENDPOINT = '';
+      var REQ_KEY = 'dzyx_requests_v1';
+      var reqCooldownUntil = 0;
+      var WA_CHANNEL = 'https://whatsapp.com/channel/0029Vb9ZJLjAzNburGljUX0Z';
+      var accOpen = { nav: true, svc: false, tools: false, util: false, social: false };
+
+      // Bilingual Dictionary
+      var I18N = {
+        ID: {
+          allApps: 'Semua Aplikasi',
+          subtitle: 'Katalog resmi APK buatan DZYX Dev dengan dokumentasi lengkap',
+          searchPlaceholder: 'Cari aplikasi, package, atau fitur...',
+          tabApps: 'Aplikasi',
+          tabStatus: 'Status',
+          tabDev: 'Pengembang',
+          addWork: '+ Tambah Karya',
+          editWork: 'Ubah Karya Ini',
+          backAll: 'Kembali ke Semua Aplikasi',
+          about: 'Tentang Aplikasi',
+          features: 'Fitur Utama',
+          shots: 'Tangkapan Layar',
+          changelog: 'Riwayat Versi',
+          techInfo: 'Info Teknis',
+          dlNote: 'Tautan unduhan membuka penyimpanan resmi. Aktifkan izin sumber tidak dikenal di Android.',
+          noLinks: 'Tautan unduhan belum tersedia untuk karya ini.',
+          emptyTitle: 'Tidak ada aplikasi ditemukan',
+          emptyDesc: 'Coba ubah kata kunci pencarian atau pilih tab filter lainnya.',
+          apps: 'Aplikasi',
+          searchTitle: 'Pencarian Aplikasi',
+          searchSub: 'Temukan karya APK, utilitas, dan fitur buatan DZYX dengan cepat',
+          explore: 'Jelajahi Kategori',
+          toolsTitle: 'DZYX Downloader',
+          toolsSub: 'Pilih platform favoritmu untuk mengunduh konten dengan kualitas terbaik.',
+          userPageTitle: 'Dasbor Pengguna',
+          welcomeBack: 'Selamat datang kembali,'
+        },
+        EN: {
+          allApps: 'All Applications',
+          subtitle: 'Official APK showcase by DZYX Dev with complete documentation',
+          searchPlaceholder: 'Search apps, package, or features...',
+          tabApps: 'Apps',
+          tabStatus: 'Status',
+          tabDev: 'Developer',
+          addWork: '+ Add App',
+          editWork: 'Edit This App',
+          backAll: 'Back to All Applications',
+          about: 'About App',
+          features: 'Key Features',
+          shots: 'Screenshots',
+          changelog: 'Version History',
+          techInfo: 'Technical Info',
+          dlNote: 'Download links open external storage. Enable Unknown Sources on Android.',
+          noLinks: 'Download links have not been added yet.',
+          emptyTitle: 'No applications found',
+          emptyDesc: 'Try adjusting your search keywords or switching filter tabs.',
+          apps: 'Apps',
+          searchTitle: 'Application Search',
+          searchSub: 'Quickly find APK releases, utilities, and features by DZYX',
+          explore: 'Explore Categories',
+          toolsTitle: 'DZYX Downloader',
+          toolsSub: 'Choose your favorite platform to download media in the best quality.',
+          userPageTitle: 'User Dashboard',
+          welcomeBack: 'Welcome back,'
+        }
+      };
+
+      function t(key) {
+        return (I18N[lang] && I18N[lang][key]) || I18N.ID[key] || key;
+      }
+
+      // Lenis Smooth Scroll Initialization
+      var lenis = null;
+      try {
+        if (window.Lenis) {
+          lenis = new window.Lenis({
+            duration: 1.05,
+            easing: function (x) { return Math.min(1, 1.001 - Math.pow(2, -10 * x)); },
+            smoothWheel: true
+          });
+          function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+          }
+          requestAnimationFrame(raf);
+        }
+      } catch (e) { /* abaikan */ }
+
+      // Global Ripple Effect
+      document.addEventListener('pointerdown', function (ev) {
+        var btn = ev.target.closest('.btn-motion');
+        if (!btn) return;
+        var rect = btn.getBoundingClientRect();
+        var size = Math.max(rect.width, rect.height);
+        var ripple = document.createElement('span');
+        ripple.className = 'ripple-wave';
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = (ev.clientX - rect.left - size / 2) + 'px';
+        ripple.style.top = (ev.clientY - rect.top - size / 2) + 'px';
+        btn.appendChild(ripple);
+        setTimeout(function () {
+          if (ripple.parentNode) ripple.parentNode.removeChild(ripple);
+        }, 650);
+      });
+
+      // Helper DOM Builder
+      function h(tag, attrs) {
+        var e = document.createElement(tag);
+        if (attrs) {
+          for (var k in attrs) {
+            if (attrs[k] == null || attrs[k] === false) continue;
+            if (k === 'text') e.textContent = attrs[k];
+            else if (k === 'class') e.className = attrs[k];
+            else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), attrs[k]);
+            else e.setAttribute(k, attrs[k] === true ? '' : attrs[k]);
+          }
+        }
+        function addChild(c) {
+          if (c == null || c === false) return;
+          if (Array.isArray(c)) {
+            c.forEach(addChild);
+          } else if (typeof c === 'string' || typeof c === 'number') {
+            e.appendChild(document.createTextNode(String(c)));
+          } else if (c instanceof Node) {
+            e.appendChild(c);
+          }
+        }
+        for (var i = 2; i < arguments.length; i++) {
+          addChild(arguments[i]);
+        }
+        return e;
+      }
+
+      // Inline SVG Icons
+      var ICONS = {
+        menu: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h12"/>',
+        close: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>',
+        android: '<path fill="currentColor" d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/>',
+        search: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z"/>',
+        grid: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 0h6v6h-6v-6z"/>',
+        tag: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M3 3h8l10 10-8 8L3 11V3z"/>',
+        user: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM12 14a7 7 0 0 0-7 7h14a7 7 0 0 0-7-7z"/>',
+        home: '<path fill="currentColor" d="M10.707 2.293a1 1 0 0 0-1.414 0l-7 7a1 1 0 0 0 1.414 1.414L4 10.414V17a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-6.586l.293.293a1 1 0 0 0 1.414-1.414l-7-7z"/>',
+        star: '<path fill="currentColor" d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292z"/>',
+        download: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 10l5 5 5-5M12 15V3"/>',
+        dlCircle: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v6m0 0l-3-3m3 3l3-3m6 1a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/>',
+        back: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>',
+        chevRight: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>',
+        chevDown: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>',
+        compass: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm3.5 6.5l-2 5-5 2 2-5 5-2z"/>',
+        bag: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 0 0-8 0v4M5 9h14l1 12H4L5 9z"/>',
+        wrench: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+        sliders: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6m2-6h6m2 8h6"/>',
+        share: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 1 1 0-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 1 0 5.367-2.684 3 3 0 0 0-5.367 2.684zm0 9.316a3 3 0 1 0 5.368 2.684 3 3 0 0 0-5.368-2.684z"/>',
+        chat: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h8M8 14h5M4 21l3-3h11a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v15z"/>',
+        extLink: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>',
+        shield: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'
+      };
+
+      function svgIcon(pathData, cls) {
+        var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('class', cls || 'w-4 h-4');
+        svg.innerHTML = pathData;
+        return svg;
+      }
+
+      function toast(msg, err) {
+        var tEl = h('div', {
+          class: 'fixed left-1/2 bottom-20 sm:bottom-8 -translate-x-1/2 z-50 px-4 py-3 rounded-xl font-semibold text-sm shadow-2xl border backdrop-blur-md transition-all ' +
+            (err ? 'bg-red-950/90 border-red-500/50 text-red-200' : 'bg-blue-600/95 border-sky-400/50 text-white'),
+          role: 'status',
+          text: msg
+        });
+        document.body.appendChild(tEl);
+        if (window.gsap) {
+          gsap.fromTo(tEl, { y: 18, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(1.7)' });
+        }
+        setTimeout(function () {
+          if (window.gsap) {
+            gsap.to(tEl, {
+              y: 12, opacity: 0, duration: 0.25,
+              onComplete: function () { if (tEl.parentNode) tEl.parentNode.removeChild(tEl); }
+            });
+          } else if (tEl.parentNode) {
+            tEl.parentNode.removeChild(tEl);
+          }
+        }, 3000);
+      }
+
+      // Validasi tautan unduhan: terima URL http/https, dan tambahkan https://
+      // bila pengguna menempelkan domain tanpa protokol.
+      function safeUrl(u) {
+        var value = String(u || '').trim();
+        if (!value) return '';
+        if (!/^https?:\/\//i.test(value)) value = 'https://' + value;
+        try {
+          var parsed = new URL(value);
+          if ((parsed.protocol !== 'https:' && parsed.protocol !== 'http:') || !parsed.hostname) return '';
+          return parsed.href;
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function fmtDate(s) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+        if (!m) return s || '';
+        var mo = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'][+m[2] - 1];
+        return (+m[3]) + ' ' + mo + ' ' + m[1];
+      }
+
+      function slug(s) {
+        return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'karya';
+      }
+
+      function iconOf(a) {
+        return a.icon || LOGO_SVG;
+      }
+
+      function statusBadge(s) {
+        var st = s || 'Rilis';
+        if (st === 'Beta') {
+          return h('span', {
+            class: 'px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-amber-500/15 text-amber-400 border border-amber-500/35 shrink-0',
+            text: 'BETA'
+          });
+        }
+        if (st === 'Pengembangan') {
+          return h('span', {
+            class: 'px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-slate-500/15 text-slate-300 border border-slate-500/35 shrink-0',
+            text: 'DEV'
+          });
+        }
+        return h('span', {
+          class: 'px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-blue-600 text-white shadow-sm shadow-blue-600/40 shrink-0',
+          text: lang === 'EN' ? 'NEW' : 'RILIS'
+        });
+      }
+
+      // Kategori katalog (bisa lebih dari satu, ditulis dengan tanda +, mis. +Games+Tools)
+      var CATS = [
+        { id: 'GAMES', label: 'Games', title: 'Games', desc: 'Dibuka kuncinya, dioptimalkan, tanpa batas.' },
+        { id: 'TOOLS', label: 'Tools', title: 'Tools', desc: 'Fitur canggih untuk pengguna advanced.' },
+        { id: 'SOCIAL', label: 'Social', title: 'Social', desc: 'Pesan & privasi yang ditingkatkan.' },
+        { id: 'PERSONALISASI', label: 'Personalisasi', title: 'Personalisasi', desc: 'Tema, gaya & tata letak kustom.' },
+        { id: 'ENHANCER', label: 'Enhancer', title: 'Enhancer', desc: 'Upscaling HD, peningkatan audio & visual.' },
+        { id: 'AI', label: 'AI', title: 'AI', desc: 'Asisten pintar & kecerdasan neural.' },
+        { id: 'VIP', label: 'VIP', title: 'VIP', desc: 'Akses eksklusif & fitur premium.' }
+      ];
+      function catList(a) {
+        return String((a && a.category) || '').split('+').map(function (x) { return x.trim().toUpperCase(); }).filter(Boolean);
+      }
+      function catLabel(id) {
+        for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i].label;
+        return id;
+      }
+
+      function setOwnerMode(enable) {
+        isOwner = !!enable;
+        try {
+          if (isOwner) localStorage.setItem(ADMIN_KEY, '1');
+          else localStorage.removeItem(ADMIN_KEY);
+        } catch (e) { /* abaikan */ }
+        editing = null;
+        loginModalOpen = false;
+        render(true);
+        toast(isOwner ? 'Mode Pemilik Aktif: Anda dapat mengelola aplikasi' : 'Keluar dari Mode Pemilik');
+      }
+
+      // Skeleton Shimmer Transition Helper
+      var skeletonTimer = null;
+      function navigateWithSkeleton(callback) {
+        if (skeletonTimer) clearTimeout(skeletonTimer);
+        renderSkeleton();
+        skeletonTimer = setTimeout(function () {
+          callback();
+        }, 280);
+      }
+
+      function renderSkeleton() {
+        if (!appEl) return;
+        appEl.textContent = '';
+        appEl.appendChild(buildNavbar());
+
+        var wrap = h('main', { class: 'max-w-3xl mx-auto px-4 pt-5' });
+        wrap.appendChild(h('div', { class: 'skeleton-box h-4 w-32 mb-5' }));
+        wrap.appendChild(
+          h('div', { class: 'flex items-center gap-3.5 mb-6' },
+            h('div', { class: 'skeleton-box w-11 h-11 rounded-xl shrink-0' }),
+            h('div', { class: 'flex-1 space-y-2' },
+              h('div', { class: 'skeleton-box h-6 w-48' }),
+              h('div', { class: 'skeleton-box h-3.5 w-64 max-w-full' })
+            )
+          )
+        );
+
+        var list = h('div', { class: 'space-y-3.5' });
+        for (var i = 0; i < 3; i++) {
+          list.appendChild(
+            h('div', { class: 'p-4 rounded-2xl bg-[#12151c] border border-white/[0.06]' },
+              h('div', { class: 'flex items-start gap-3.5' },
+                h('div', { class: 'skeleton-box w-16 h-16 rounded-2xl shrink-0' }),
+                h('div', { class: 'flex-1 space-y-2 pt-0.5' },
+                  h('div', { class: 'flex justify-between gap-2' },
+                    h('div', { class: 'skeleton-box h-5 w-40' }),
+                    h('div', { class: 'skeleton-box h-5 w-14 rounded-md' })
+                  ),
+                  h('div', { class: 'skeleton-box h-3.5 w-24' }),
+                  h('div', { class: 'skeleton-box h-3.5 w-32' })
+                )
+              ),
+              h('div', { class: 'mt-4 pt-3 border-t border-white/[0.05] flex items-center justify-between' },
+                h('div', { class: 'skeleton-box h-6 w-14 rounded-md' }),
+                h('div', { class: 'skeleton-box h-4 w-16' })
+              )
+            )
+          );
+        }
+        wrap.appendChild(list);
+        appEl.appendChild(wrap);
+        appEl.appendChild(buildBottomNav());
+      }
+
+      function switchView(viewName) {
+        drawerOpen = false;
+        editing = null;
+        if (location.hash && location.hash !== '#') {
+          history.replaceState(null, '', '#');
+        }
+        if (currentView === viewName) {
+          render();
+          return;
+        }
+        currentView = viewName;
+        navigateWithSkeleton(function () {
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      function copyTextSafe(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          toast(lang === 'EN' ? 'Link copied to clipboard!' : 'Tautan berhasil disalin!');
+        } catch (e) {
+          toast(lang === 'EN' ? 'Failed to copy link' : 'Gagal menyalin tautan', true);
+        }
+      }
+
+      function extractYouTubeId(url) {
+        var m = /(?:youtu\.be\/|youtube\.com\/(?:watch\?.*v=|embed\/|shorts\/|v\/))([A-Za-z0-9_-]{11})/.exec(url);
+        return m ? m[1] : null;
+      }
+
+      function extractInstagramInfo(url) {
+        var m = /instagram\.com\/(?:(p|reel|reels|tv|stories)\/([A-Za-z0-9_-]+)|([A-Za-z0-9_.]+))/.exec(url);
+        if (!m) return null;
+        if (m[1]) return { type: m[1].toUpperCase(), code: m[2] };
+        return { type: 'PROFILE', code: m[3] };
+      }
+
+      function extractSpotifyInfo(url) {
+        var m = /open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist|episode)\/([A-Za-z0-9]+)/.exec(url);
+        return m ? { type: m[1].toUpperCase(), id: m[2] } : null;
+      }
+
+      function triggerDirectDownload(mediaUrl, filename) {
+        if (!mediaUrl) return;
+        toast(lang === 'EN' ? 'Starting download...' : 'Memulai unduhan...');
+        var a = document.createElement('a');
+        a.href = mediaUrl;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        if (filename) a.setAttribute('download', filename);
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+
+      // ===== Auto-download untuk Instagram / YouTube / Spotify =====
+      // Sekali tekan: ambil tautan media dari server (API cobalt), lalu simpan langsung
+      // ke perangkat tanpa membuka situs lain. TikTok tidak memakai kode ini.
+      var DL_CFG_KEY = 'dzyx_dl_cfg_v1';
+      // >>> ISI DI SINI supaya langsung jalan tanpa mengetik di Pengaturan Server <<<
+      // DZYX_COBALT_API = alamat server cobalt milikmu (atau server yang memberimu akses)
+      // DZYX_COBALT_KEY = API key dari server tersebut
+      var DZYX_COBALT_API = '';
+      var DZYX_COBALT_KEY = '';
+      var COBALT_DEFAULTS = ['https://api.cobalt.tools/'];
+      // Situs downloader yang ditampilkan DI DALAM halaman ini (iframe) bila server cobalt belum diisi.
+      var EMBED_SITES = {
+        yt: 'https://tareno.co/tools/youtube-video-downloader',
+        sp: 'https://spotdown.org/en3',
+        ig: 'https://fastdl.app/id3Uw'
+      };
+      function hasCobalt() { return !!(getDlCfg().api || DZYX_COBALT_API); }
+      var PIPED_APIS = ['https://pipedapi.kavin.rocks', 'https://api.piped.private.coffee', 'https://pipedapi.adminforge.de', 'https://pipedapi.leptons.xyz'];
+      var INVIDIOUS_DEFAULTS = ['https://inv.nadeko.net', 'https://invidious.nerdvpn.de', 'https://yt.chocolatemoo53.com', 'https://invidious.tiekoetter.com', 'https://invidious.f5.si'];
+
+      function getDlCfg() {
+        try {
+          var c = JSON.parse(localStorage.getItem(DL_CFG_KEY) || '{}');
+          return { api: c.api || '', key: c.key || '' };
+        } catch (e) { return { api: '', key: '' }; }
+      }
+      function setDlCfg(api, key) {
+        var a = String(api || '').trim();
+        if (a && !/^https?:\/\//i.test(a)) a = 'https://' + a;
+        try { localStorage.setItem(DL_CFG_KEY, JSON.stringify({ api: a, key: String(key || '').trim() })); } catch (e) {}
+      }
+
+      function fetchTimeout(u, opt, ms) {
+        var ctl = window.AbortController ? new AbortController() : null;
+        var timer = setTimeout(function () { if (ctl) ctl.abort(); }, ms || 25000);
+        opt = opt || {};
+        if (ctl) opt.signal = ctl.signal;
+        return fetch(u, opt).then(
+          function (r) { clearTimeout(timer); return r; },
+          function (e) { clearTimeout(timer); throw e; }
+        );
+      }
+
+      function safeName(s) {
+        return String(s || '').replace(/[\\\/:*?"<>|\r\n]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+      }
+
+      function cobaltErrMsg(code) {
+        code = String(code || '');
+        if (/auth|jwt|api_key|key/i.test(code)) return lang === 'EN' ? 'This server needs an API key (set DZYX_COBALT_KEY).' : 'Server butuh API key (isi DZYX_COBALT_KEY di kode).';
+        if (/unavailable|private|login|age/i.test(code)) return lang === 'EN' ? 'Content is private, age-restricted, or unavailable.' : 'Konten privat, dibatasi umur, atau tidak tersedia.';
+        if (/link|url|unsupported/i.test(code)) return lang === 'EN' ? 'This link is not supported.' : 'Tautan ini tidak didukung.';
+        if (/rate|limit/i.test(code)) return lang === 'EN' ? 'Too many requests. Try again in a moment.' : 'Terlalu banyak permintaan. Coba lagi sebentar.';
+        return (lang === 'EN' ? 'Download server failed: ' : 'Server unduhan gagal: ') + code;
+      }
+
+      function friendlyErr(e) {
+        if (e && e.name === 'AbortError') return lang === 'EN' ? 'Server took too long to respond.' : 'Server terlalu lama merespons.';
+        if (e && e.name === 'TypeError') return lang === 'EN' ? 'Cannot reach the download server (blocked/CORS). Check your server address.' : 'Tidak bisa terhubung ke server unduhan (diblokir/CORS). Periksa alamat server.';
+        return (e && e.message) || (lang === 'EN' ? 'Download failed.' : 'Unduhan gagal.');
+      }
+
+      // Minta tautan media ke server cobalt (server pengguna dicoba lebih dulu).
+      // Mengembalikan Promise<[{url, file}]>.
+      function cobaltResolve(url, mode) {
+        var cfg = getDlCfg();
+        var userApi = cfg.api || DZYX_COBALT_API;
+        var userKey = cfg.key || DZYX_COBALT_KEY;
+        var list = [];
+        if (userApi) list.push(userApi);
+        COBALT_DEFAULTS.forEach(function (u) { if (list.indexOf(u) < 0) list.push(u); });
+        var lastErr = null;
+        var i = 0;
+        function next() {
+          if (i >= list.length) return Promise.reject(lastErr || new Error('Server unduhan tidak merespons.'));
+          var base = list[i++];
+          var headers = { 'Accept': 'application/json', 'Content-Type': 'application/json' };
+          if (userKey && base === userApi) headers['Authorization'] = 'Api-Key ' + userKey;
+          return fetchTimeout(base, {
+            method: 'POST',
+            headers: headers,
+            body: JSON.stringify({ url: url, downloadMode: mode, videoQuality: '1080', audioFormat: 'mp3', audioBitrate: '320', filenameStyle: 'basic' })
+          }, 25000)
+            .then(function (r) { return r.json().catch(function () { return null; }); })
+            .then(function (j) {
+              if (!j) throw new Error(lang === 'EN' ? 'Invalid server response.' : 'Respons server tidak valid.');
+              if ((j.status === 'tunnel' || j.status === 'redirect') && j.url) return [{ url: j.url, file: j.filename }];
+              if (j.status === 'picker' && j.picker && j.picker.length) {
+                return j.picker.filter(function (x) { return x && x.url; }).map(function (x, n) {
+                  return { url: x.url, file: 'dzyx-' + (n + 1) + (x.type === 'photo' ? '.jpg' : '.mp4') };
+                });
+              }
+              throw new Error(cobaltErrMsg(j.error && j.error.code));
+            })
+            .catch(function (e) { lastErr = e; return next(); });
+        }
+        return next();
+      }
+
+      function saveViaAnchor(href, filename) {
+        var a = document.createElement('a');
+        a.href = href;
+        a.download = filename || 'dzyx-download';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+
+      // Simpan file langsung ke perangkat tanpa pindah halaman / tab baru.
+      function autoSave(mediaUrl, filename) {
+        if (!mediaUrl) return Promise.resolve(false);
+        toast(lang === 'EN' ? 'Starting download...' : 'Memulai unduhan...');
+        return fetchTimeout(mediaUrl, { mode: 'cors' }, 180000)
+          .then(function (r) {
+            if (!r.ok) throw new Error('http ' + r.status);
+            return r.blob();
+          })
+          .then(function (blob) {
+            var objUrl = URL.createObjectURL(blob);
+            saveViaAnchor(objUrl, filename);
+            setTimeout(function () { URL.revokeObjectURL(objUrl); }, 60000);
+            toast(lang === 'EN' ? 'Download saved' : 'Unduhan tersimpan');
+            return true;
+          })
+          .catch(function () {
+            // Server media menolak CORS: unduh lewat iframe tersembunyi, halaman tetap di tempat.
+            var f = document.createElement('iframe');
+            f.style.display = 'none';
+            f.src = mediaUrl;
+            document.body.appendChild(f);
+            setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 90000);
+            return true;
+          });
+      }
+
+      function saveAll(items, fallbackName) {
+        return items.reduce(function (p, it, n) {
+          return p.then(function () {
+            var nm = it.file || (items.length > 1 ? (n + 1) + '-' + fallbackName : fallbackName);
+            return autoSave(it.url, nm);
+          }).then(function () {
+            return new Promise(function (r) { setTimeout(r, 500); });
+          });
+        }, Promise.resolve());
+      }
+
+      function firstOk(list) {
+        return new Promise(function (res, rej) {
+          var n = list.length, done = false;
+          if (!n) { rej(new Error('x')); return; }
+          list.forEach(function (p) {
+            p.then(function (v) { if (!done) { done = true; res(v); } },
+                   function () { if (--n === 0 && !done) rej(new Error('x')); });
+          });
+        });
+      }
+
+      // Cari video YouTube yang cocok dengan judul lagu Spotify.
+      // Semua server pencari dicoba bersamaan; yang pertama berhasil dipakai.
+      function findYoutubeMatch(query) {
+        var q = encodeURIComponent(query + ' audio');
+        var tries = [];
+        PIPED_APIS.forEach(function (base) {
+          tries.push(fetchTimeout(base + '/search?q=' + q + '&filter=videos', {}, 9000)
+            .then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); })
+            .then(function (j) {
+              var hit = ((j && j.items) || []).filter(function (v) {
+                return v && v.url && /v=([\w-]{11})/.test(v.url) && v.duration >= 60 && v.duration <= 900;
+              })[0];
+              if (!hit) throw new Error('x');
+              return /v=([\w-]{11})/.exec(hit.url)[1];
+            }));
+        });
+        INVIDIOUS_DEFAULTS.forEach(function (base) {
+          tries.push(fetchTimeout(base + '/api/v1/search?type=video&q=' + q, {}, 9000)
+            .then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); })
+            .then(function (arr) {
+              var hit = (arr || []).filter(function (v) { return v && v.videoId && !v.liveNow && v.lengthSeconds >= 60 && v.lengthSeconds <= 900; })[0];
+              if (!hit) throw new Error('x');
+              return hit.videoId;
+            }));
+        });
+        return firstOk(tries).catch(function () {
+          throw new Error(lang === 'EN'
+            ? 'Could not look up the track on YouTube right now (search servers blocked). Try again in a moment.'
+            : 'Pencarian lagu di YouTube sedang diblokir/sibuk. Coba lagi sebentar.');
+        });
+      }
+
+      // specs: [{label, pri, name, resolve: function() -> Promise<[{url,file}]>}]
+      // specs[0] dijalankan otomatis; tombol lain / "unduh ulang" memanggil resolve lagi.
+      function runAutoDownload(platform, url, meta, specs) {
+        function showError(e) {
+          var em = friendlyErr(e);
+          toolState = { loading: false, platform: platform, url: url, result: null, error: { msg: em, retry: true, auth: /API key/i.test(em) } };
+          render(true);
+        }
+        function exec(spec) {
+          return spec.resolve().then(function (items) { return saveAll(items, spec.name); });
+        }
+        specs[0].resolve().then(function (items) {
+          toolState = {
+            loading: false, platform: platform, url: url, error: null,
+            result: {
+              title: meta.title, author: meta.author, thumb: meta.thumb, duration: meta.duration,
+              downloads: specs.map(function (sp, n) {
+                return {
+                  label: n === 0 ? sp.label + (items.length > 1 ? ' (' + items.length + ')' : '') : sp.label,
+                  pri: !!sp.pri,
+                  run: function () {
+                    return exec(sp).catch(function (e) { toast(friendlyErr(e), true); });
+                  }
+                };
+              }),
+              fallbackUrl: ''
+            }
+          };
+          render(true);
+          saveAll(items, specs[0].name);
+        }, showError);
+      }
+
+      function processDownloader(platformId, rawUrl) {
+        var url = String(rawUrl || '').trim();
+        if (!url) {
+          toast(lang === 'EN' ? 'Please paste a valid URL first' : 'Tempelkan tautan terlebih dahulu', true);
+          return;
+        }
+        if (!/^https?:\/\//i.test(url)) {
+          url = 'https://' + url;
+        }
+
+        // Validasi domain sesuai platform
+        var valid = false;
+        if (platformId === 'tiktok' && /(tiktok\.com|vt\.tiktok\.com|vm\.tiktok\.com)/i.test(url)) valid = true;
+        if (platformId === 'ig' && /instagram\.com/i.test(url)) valid = true;
+        if (platformId === 'yt' && /(youtube\.com|youtu\.be)/i.test(url)) valid = true;
+        if (platformId === 'sp' && /open\.spotify\.com/i.test(url)) valid = true;
+
+        if (!valid) {
+          toast(
+            lang === 'EN'
+              ? 'URL does not match the selected platform!'
+              : 'Tautan tidak sesuai dengan platform yang dipilih!',
+            true
+          );
+          return;
+        }
+
+        if (platformId !== 'tiktok' && !hasCobalt() && EMBED_SITES[platformId]) {
+          copyTextSafe(url);
+          var embSrc = EMBED_SITES[platformId];
+          var qs = 'url=' + encodeURIComponent(url) + '&link=' + encodeURIComponent(url) + '&q=' + encodeURIComponent(url);
+          var embFilled = embSrc + (embSrc.indexOf('?') >= 0 ? '&' : '?') + qs;
+          if (platformId === 'yt') {
+            toolState = { loading: false, platform: platformId, url: url, result: null, error: null, embed: { src: embFilled } };
+            render(true);
+            return;
+          }
+          // Instagram & Spotify: situsnya tidak bisa ditampilkan di dalam halaman, jadi dibuka langsung
+          // dengan tautan sudah terisi (dan tersalin sebagai cadangan).
+          toast(lang === 'EN' ? 'Opening downloader...' : 'Membuka situs unduhan...');
+          var w = window.open(embFilled, '_blank');
+          if (w) { try { w.opener = null; } catch (e) {} } else { window.location.href = embFilled; }
+          return;
+        }
+
+        toolState = {
+          loading: true,
+          platform: platformId,
+          url: url,
+          result: null,
+          error: null
+        };
+        render(true);
+
+        if (platformId === 'tiktok') {
+          fetch('https://www.tikwm.com/api/?url=' + encodeURIComponent(url))
+            .then(function (res) { return res.json(); })
+            .then(function (json) {
+              if (json && json.code === 0 && json.data) {
+                var d = json.data;
+                toolState = {
+                  loading: false,
+                  platform: 'tiktok',
+                  url: url,
+                  error: null,
+                  result: {
+                    title: d.title || 'TikTok Video HD',
+                    author: (d.author && (d.author.nickname || d.author.unique_id)) || 'TikTok Creator',
+                    thumb: d.cover || d.origin_cover || '',
+                    duration: d.duration ? d.duration + 's' : 'HD',
+                    downloads: [
+                      d.hdplay ? { label: 'Video No Watermark (HD)', url: d.hdplay, file: 'tiktok-hd.mp4', pri: true } : null,
+                      d.play ? { label: 'Video No Watermark (SD)', url: d.play, file: 'tiktok-sd.mp4', pri: !d.hdplay } : null,
+                      d.music ? { label: 'Audio MP3 Original', url: d.music, file: 'tiktok-audio.mp3', pri: false } : null
+                    ].filter(Boolean),
+                    fallbackUrl: 'https://ssstik.io/en#url=' + encodeURIComponent(url)
+                  }
+                };
+              } else {
+                throw new Error((json && json.msg) || 'Gagal mengambil data TikTok');
+              }
+              render(true);
+            })
+            .catch(function (err) {
+              toolState = {
+                loading: false,
+                platform: 'tiktok',
+                url: url,
+                result: null,
+                error: {
+                  msg: err.message || 'API sedang sibuk / dibatasi jaringan.',
+                  fallbackLabel: 'Lanjutkan Unduh via SSSTik / SnapTik',
+                  fallbackUrl: 'https://snaptik.app/ID?url=' + encodeURIComponent(url)
+                }
+              };
+              render(true);
+            });
+          return;
+        }
+
+        if (platformId === 'yt') {
+          var vidId = extractYouTubeId(url);
+          if (!vidId) {
+            toolState = { loading: false, platform: 'yt', url: url, result: null,
+              error: { msg: lang === 'EN' ? 'YouTube video ID not found in the link.' : 'ID Video YouTube tidak ditemukan pada tautan.', retry: true } };
+            render(true);
+            return;
+          }
+          var thumbUrl = 'https://i.ytimg.com/vi/' + vidId + '/hqdefault.jpg';
+          var canonical = 'https://www.youtube.com/watch?v=' + vidId;
+          fetchTimeout('https://www.youtube.com/oembed?url=' + encodeURIComponent(canonical) + '&format=json', {}, 8000)
+            .then(function (res) { return res.ok ? res.json() : null; })
+            .catch(function () { return null; })
+            .then(function (meta) {
+              var title = (meta && meta.title) || ('YouTube Video (' + vidId + ')');
+              var base = safeName(title) || ('yt-' + vidId);
+              runAutoDownload('yt', url, {
+                title: title,
+                author: (meta && meta.author_name) || 'YouTube',
+                thumb: thumbUrl,
+                duration: 'MP4'
+              }, [
+                { label: 'Unduh Video MP4', pri: true, name: base + '.mp4', resolve: function () { return cobaltResolve(canonical, 'auto'); } },
+                { label: 'Unduh Audio MP3', pri: false, name: base + '.mp3', resolve: function () { return cobaltResolve(canonical, 'audio'); } },
+                { label: 'Unduh Thumbnail HD', pri: false, name: base + '.jpg', resolve: function () { return Promise.resolve([{ url: thumbUrl, file: base + '.jpg' }]); } }
+              ]);
+            });
+          return;
+        }
+
+        if (platformId === 'ig') {
+          var igInfo = extractInstagramInfo(url);
+          var igBase = 'instagram-' + (igInfo ? igInfo.code : Date.now());
+          runAutoDownload('ig', url, {
+            title: igInfo ? ('Instagram ' + igInfo.type + ' — ' + igInfo.code) : 'Instagram Media',
+            author: 'Instagram',
+            thumb: LOGO_SVG,
+            duration: igInfo ? igInfo.type : 'HD'
+          }, [
+            { label: lang === 'EN' ? 'Download Again' : 'Unduh Ulang', pri: true, name: igBase + '.mp4', resolve: function () { return cobaltResolve(url, 'auto'); } }
+          ]);
+          return;
+        }
+
+        if (platformId === 'sp') {
+          var spInfo = extractSpotifyInfo(url);
+          if (!spInfo || spInfo.type !== 'TRACK') {
+            toolState = { loading: false, platform: 'sp', url: url, result: null,
+              error: { msg: lang === 'EN' ? 'Only Spotify track links are supported (open.spotify.com/track/...).' : 'Hanya tautan lagu Spotify yang didukung (open.spotify.com/track/...).', retry: true } };
+            render(true);
+            return;
+          }
+          fetchTimeout('https://open.spotify.com/oembed?url=' + encodeURIComponent(url), {}, 8000)
+            .then(function (res) { return res.ok ? res.json() : null; })
+            .catch(function () { return null; })
+            .then(function (meta) {
+              var title = meta && meta.title;
+              if (!title) {
+                toolState = { loading: false, platform: 'sp', url: url, result: null,
+                  error: { msg: lang === 'EN' ? 'Could not read track info from this link.' : 'Info lagu tidak bisa dibaca dari tautan ini.', retry: true } };
+                render(true);
+                return;
+              }
+              var matchedId = null;
+              runAutoDownload('sp', url, {
+                title: title,
+                author: (meta && meta.provider_name) || 'Spotify',
+                thumb: (meta && meta.thumbnail_url) || LOGO_SVG,
+                duration: 'MP3'
+              }, [
+                {
+                  label: lang === 'EN' ? 'Download MP3 Again' : 'Unduh Ulang MP3', pri: true, name: (safeName(title) || 'spotify-' + spInfo.id) + '.mp3',
+                  resolve: function () {
+                    var idP = matchedId ? Promise.resolve(matchedId) : findYoutubeMatch(title).then(function (id) { matchedId = id; return id; });
+                    return idP.then(function (id) { return cobaltResolve('https://www.youtube.com/watch?v=' + id, 'audio'); });
+                  }
+                }
+              ]);
+            });
+        }
+      }
+
+      // Top Navigation Bar
+      function buildNavbar() {
+        var langToggle = h('div', {
+          class: 'inline-flex items-center p-0.5 rounded-lg bg-[#161a24] border border-white/10 text-[11px] font-bold'
+        },
+          h('button', {
+            type: 'button',
+            class: 'px-2 py-1 rounded-md transition ' + (lang === 'ID' ? 'bg-blue-600 text-white shadow' : 'text-slate-400 hover:text-white'),
+            text: 'ID',
+            onclick: function () {
+              lang = 'ID';
+              try { localStorage.setItem(LANG_KEY, 'ID'); } catch (e) {}
+              render(true);
+            }
+          }),
+          h('button', {
+            type: 'button',
+            class: 'px-2 py-1 rounded-md transition ' + (lang === 'EN' ? 'bg-blue-600 text-white shadow' : 'text-slate-400 hover:text-white'),
+            text: 'EN',
+            onclick: function () {
+              lang = 'EN';
+              try { localStorage.setItem(LANG_KEY, 'EN'); } catch (e) {}
+              render(true);
+            }
+          })
+        );
+
+        var rightActions = h('div', { class: 'flex items-center gap-2' },
+          langToggle,
+          h('button', {
+            type: 'button',
+            'aria-label': 'Cari Aplikasi',
+            class: 'btn-motion btn-glow-subtle w-9 h-9 rounded-xl bg-[#161a24] border border-white/10 flex items-center justify-center text-slate-300 hover:text-white',
+            onclick: function () { switchView('search'); }
+          }, svgIcon(ICONS.search, 'w-4 h-4'))
+        );
+
+        if (isOwner) {
+          rightActions.appendChild(
+            h('button', {
+              type: 'button',
+              id: 'kxAdd',
+              class: 'btn-motion btn-glow-blue h-9 px-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold tracking-wide shadow-md shadow-blue-600/25',
+              text: t('addWork'),
+              onclick: function () {
+                if (/^#app-/.test(location.hash)) location.hash = '#';
+                currentView = 'apps';
+                startEdit(null);
+              }
+            })
+          );
+        }
+
+        return h('header', {
+          class: 'sticky top-0 z-30 bg-[#0f1218]/90 backdrop-blur-xl border-b border-white/[0.07]'
+        },
+          h('div', { class: 'max-w-3xl mx-auto px-4 h-14 flex items-center justify-between gap-2' },
+            h('div', { class: 'flex items-center gap-2.5 min-w-0' },
+              h('button', {
+                type: 'button',
+                'aria-label': 'Buka Menu',
+                class: 'btn-motion w-9 h-9 rounded-xl hover:bg-white/5 flex items-center justify-center text-slate-300 hover:text-white shrink-0',
+                onclick: function () {
+                  drawerOpen = true;
+                  render(true);
+                }
+              }, svgIcon(ICONS.menu, 'w-5 h-5')),
+              h('a', {
+                href: '#',
+                class: 'flex items-center gap-2 min-w-0 group',
+                onclick: function (ev) {
+                  ev.preventDefault();
+                  if (currentView !== 'apps' || /^#app-/.test(location.hash)) switchView('apps');
+                }
+              },
+                h('div', { class: 'w-8 h-8 rounded-lg bg-blue-600/15 border border-blue-500/30 flex items-center justify-center text-blue-400 group-hover:scale-105 transition' },
+                  svgIcon(ICONS.android, 'w-4 h-4')
+                ),
+                h('span', {
+                  class: 'font-display font-extrabold text-sm sm:text-base tracking-wide text-white uppercase truncate',
+                  text: 'DZYX APPS'
+                })
+              )
+            ),
+            rightActions
+          )
+        );
+      }
+
+      // Slide-out Sidebar Drawer (sesuai 44519.jpg)
+      function buildSidebarDrawer() {
+        if (!drawerOpen) return null;
+
+        function toggleAcc(key) {
+          accOpen[key] = !accOpen[key];
+          render(true);
+        }
+
+        function navLink(iconPath, label, active, onClickFn) {
+          return h('button', {
+            type: 'button',
+            class: 'w-full px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-left text-xs font-semibold transition ' +
+              (active ? 'bg-blue-600/15 text-blue-400 border border-blue-500/25' : 'text-slate-300 hover:bg-white/[0.04] hover:text-white'),
+            onclick: onClickFn
+          }, svgIcon(iconPath, 'w-4 h-4 shrink-0'), h('span', { text: label }));
+        }
+
+        function accGroup(key, iconPath, title, children) {
+          var isOpen = !!accOpen[key];
+          return h('div', { class: 'space-y-1' },
+            h('button', {
+              type: 'button',
+              class: 'w-full px-2 py-2 flex items-center justify-between text-xs font-bold text-slate-200 hover:text-white',
+              onclick: function () { toggleAcc(key); }
+            },
+              h('div', { class: 'flex items-center gap-2.5' },
+                h('span', { class: 'text-slate-400' }, svgIcon(iconPath, 'w-4 h-4')),
+                h('span', { text: title })
+              ),
+              h('span', { class: 'text-slate-500 transition-transform duration-200 ' + (isOpen ? 'rotate-180' : '') },
+                svgIcon(ICONS.chevDown, 'w-3.5 h-3.5')
+              )
+            ),
+            h('div', { class: 'acc-body ' + (isOpen ? 'open' : '') },
+              h('div', { class: 'acc-inner pl-3 space-y-1 pt-0.5' }, children)
+            )
+          );
+        }
+
+        var quickSearch = h('input', {
+          type: 'search',
+          value: searchQuery,
+          placeholder: 'Cari aplikasi...',
+          class: 'w-full h-10 pl-9 pr-3 rounded-xl bg-[#0a0c10] border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500',
+          onkeydown: function (ev) {
+            if (ev.key === 'Enter') {
+              searchQuery = ev.target.value;
+              switchView('search');
+            }
+          }
+        });
+
+        var drawer = h('div', { class: 'fixed inset-0 z-50 flex' },
+          // Backdrop
+          h('div', {
+            class: 'drawer-backdrop fixed inset-0 bg-black/75 backdrop-blur-sm',
+            onclick: function () { drawerOpen = false; render(true); }
+          }),
+          // Panel
+          h('aside', {
+            class: 'drawer-panel relative z-10 w-[290px] max-w-[84vw] h-full bg-[#0f1218] border-r border-white/[0.08] flex flex-col justify-between overflow-y-auto'
+          },
+            h('div', { class: 'p-4 space-y-4' },
+              // Drawer Header
+              h('div', { class: 'flex items-center justify-between pb-2 border-b border-white/[0.07]' },
+                h('span', {
+                  class: 'font-display font-extrabold text-base text-white select-none cursor-default',
+                  text: 'Menu',
+                  onclick: function () {
+                    if (isOwner) return;
+                    secretTaps++;
+                    if (secretTimer) clearTimeout(secretTimer);
+                    secretTimer = setTimeout(function () { secretTaps = 0; }, 2000);
+                    if (secretTaps >= 10) {
+                      secretTaps = 0;
+                      clearTimeout(secretTimer);
+                      loginModalOpen = true;
+                      render(true);
+                    }
+                  }
+                }),
+                h('button', {
+                  type: 'button',
+                  'aria-label': 'Tutup Menu',
+                  class: 'w-8 h-8 rounded-lg hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white',
+                  onclick: function () { drawerOpen = false; render(true); }
+                }, svgIcon(ICONS.close, 'w-4 h-4'))
+              ),
+
+              // Search box
+              h('div', { class: 'relative' },
+                h('span', { class: 'absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none' },
+                  svgIcon(ICONS.search, 'w-3.5 h-3.5')
+                ),
+                quickSearch
+              ),
+
+              // Navigation Accordions
+              h('div', { class: 'space-y-3 pt-1' },
+                accGroup('nav', ICONS.compass, 'Navigasi Utama', [
+                  navLink(ICONS.home, 'Daftar Aplikasi', currentView === 'apps', function () { switchView('apps'); }),
+                  navLink(ICONS.search, 'Pencarian Aplikasi', currentView === 'search', function () { switchView('search'); }),
+                  navLink(ICONS.dlCircle, 'DZYX Downloader', currentView === 'tools', function () { switchView('tools'); }),
+                  navLink(ICONS.user, 'Dasbor Pengguna', currentView === 'user', function () { switchView('user'); })
+                ]),
+
+                accGroup('svc', ICONS.bag, 'Services & Products', [
+                  navLink(ICONS.android, 'DZYX Asisten APK', false, function () {
+                    drawerOpen = false;
+                    location.hash = '#app-kxyz-asisten';
+                  }),
+                  navLink(ICONS.dlCircle, 'Media Downloader', currentView === 'tools', function () { switchView('tools'); })
+                ]),
+
+                accGroup('tools', ICONS.wrench, 'Alat & Fitur', [
+                  navLink(ICONS.dlCircle, 'TikTok & YT Downloader', currentView === 'tools', function () { switchView('tools'); }),
+                  navLink(ICONS.tag, 'Filter Status Rilis', false, function () {
+                    activeTab = 'status';
+                    switchView('apps');
+                  })
+                ]),
+
+                isOwner ? h('div', { class: 'pt-2 border-t border-white/[0.06]' },
+                  h('div', { class: 'px-2 pb-1 text-[10px] font-bold uppercase tracking-widest text-slate-500', text: 'OBSERVE & MANAGE' }),
+                  accGroup('util', ICONS.sliders, 'Utilities & Help', [
+                    navLink(ICONS.shield, 'Tambah Karya Baru', false, function () {
+                      drawerOpen = false;
+                      currentView = 'apps';
+                      startEdit(null);
+                    }),
+                    navLink(ICONS.chat, 'Kotak Pesan (' + loadRequests().length + ')', currentView === 'request', function () { switchView('request'); }),
+                    navLink(ICONS.close, 'Keluar Mode Pemilik', false, function () {
+                      drawerOpen = false;
+                      setOwnerMode(false);
+                    })
+                  ])
+                ) : null,
+
+                h('div', { class: 'pt-2 border-t border-white/[0.06]' },
+                  h('div', { class: 'px-2 pb-1 text-[10px] font-bold uppercase tracking-widest text-slate-500', text: 'COMMUNITY' }),
+                  accGroup('social', ICONS.share, 'Media Sosial', [
+                    navLink(ICONS.share, 'Saluran WhatsApp DZYX', false, function () {
+                      drawerOpen = false;
+                      render(true);
+                      window.open(WA_CHANNEL, '_blank', 'noopener,noreferrer');
+                    })
+                  ])
+                )
+              )
+            ),
+
+            // Drawer Footer Profile Card (sesuai Guest VISITOR di referensi)
+            h('div', { class: 'p-4 border-t border-white/[0.08] bg-[#0b0e13] flex items-center justify-between gap-2' },
+              h('div', { class: 'flex items-center gap-2.5 min-w-0' },
+                h('div', { class: 'w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center text-white font-extrabold text-xs shrink-0' },
+                  isOwner ? 'DZ' : 'G'
+                ),
+                h('div', { class: 'min-w-0' },
+                  h('div', { class: 'text-xs font-bold text-white truncate', text: isOwner ? 'DZYX Admin' : 'Guest' }),
+                  h('div', { class: 'text-[10px] font-mono uppercase text-slate-400', text: isOwner ? 'OWNER' : 'VISITOR' })
+                )
+              ),
+              isOwner ? h('button', {
+                type: 'button',
+                class: 'text-xs font-bold text-blue-400 hover:text-blue-300 shrink-0',
+                text: 'Keluar',
+                onclick: function () {
+                  drawerOpen = false;
+                  setOwnerMode(false);
+                }
+              }) : null
+            )
+          )
+        );
+
+        return drawer;
+      }
+
+      // Owner PIN Login Modal
+      function buildLoginModal() {
+        if (!loginModalOpen) return null;
+        var pinInput = h('input', {
+          type: 'password',
+          placeholder: 'PIN',
+          autocomplete: 'off',
+          class: 'w-full h-11 px-3.5 rounded-xl bg-[#0a0c10] border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500',
+          onkeydown: function (ev) {
+            if (ev.key === 'Enter') {
+              ev.preventDefault();
+              verifyPin();
+            }
+          }
+        });
+
+        function verifyPin() {
+          var now = Date.now();
+          if (now < pinLockUntil) {
+            toast('Terlalu banyak percobaan. Coba lagi nanti.', true);
+            return;
+          }
+          if (pinHash(pinInput.value.trim()) === PIN_HASH) {
+            pinFails = 0;
+            setOwnerMode(true);
+          } else {
+            pinFails++;
+            if (pinFails >= 5) { pinLockUntil = now + 60000; pinFails = 0; }
+            toast('PIN salah.', true);
+          }
+        }
+
+        return h('div', { class: 'fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm' },
+          h('div', { class: 'w-full max-w-sm p-5 rounded-2xl bg-[#12151c] border border-white/10 shadow-2xl space-y-4' },
+            h('div', { class: 'flex items-center justify-between' },
+              h('h3', { class: 'font-display font-bold text-base text-white', text: 'Akses Terbatas' }),
+              h('button', {
+                type: 'button',
+                class: 'text-slate-400 hover:text-white',
+                onclick: function () { loginModalOpen = false; render(true); }
+              }, svgIcon(ICONS.close, 'w-4 h-4'))
+            ),
+            h('p', {
+              class: 'text-xs text-slate-400 leading-relaxed',
+              text: 'Masukkan PIN untuk melanjutkan.'
+            }),
+            pinInput,
+            h('div', { class: 'flex items-center justify-end gap-2 pt-1' },
+              h('button', {
+                type: 'button',
+                class: 'btn-motion h-10 px-4 rounded-xl bg-[#1a1f2b] text-xs font-semibold text-slate-300',
+                text: 'Batal',
+                onclick: function () { loginModalOpen = false; render(true); }
+              }),
+              h('button', {
+                type: 'button',
+                class: 'btn-motion btn-glow-blue h-10 px-4 rounded-xl bg-blue-600 text-xs font-bold text-white',
+                text: 'Masuk',
+                onclick: verifyPin
+              })
+            )
+          )
+        );
+      }
+
+      // Breadcrumb Helper
+      function buildBreadcrumb(items) {
+        var nav = h('nav', {
+          'aria-label': 'Breadcrumb',
+          class: 'flex items-center gap-1.5 text-xs text-slate-400 mb-4 flex-wrap'
+        },
+          h('a', {
+            href: '#',
+            class: 'inline-flex items-center gap-1.5 hover:text-white transition',
+            onclick: function (ev) { ev.preventDefault(); switchView('landing'); }
+          },
+            h('span', { class: 'text-blue-500' }, svgIcon(ICONS.home, 'w-3.5 h-3.5')),
+            h('span', { text: 'Home' })
+          )
+        );
+
+        items.forEach(function (it, idx) {
+          nav.appendChild(h('span', { class: 'text-slate-600', text: '>' }));
+          var isLast = idx === items.length - 1;
+          if (it.href && !isLast) {
+            nav.appendChild(
+              h('a', {
+                href: it.href,
+                class: 'hover:text-white transition',
+                text: it.label,
+                onclick: function (ev) { ev.preventDefault(); switchView('apps'); }
+              })
+            );
+          } else {
+            nav.appendChild(h('span', { class: 'text-slate-200 font-medium truncate max-w-[200px]', text: it.label }));
+          }
+        });
+
+        return nav;
+      }
+
+      // Single App Card (sesuai screenshot berrymodapk.com/Apps)
+      // ===== Rating bintang dari pengunjung =====
+      // Nilai tiap pengunjung disimpan di browsernya. Jika RATING_ENDPOINT diisi (mis. Google Apps Script),
+      // setiap nilai juga dikirim ke sana sebagai JSON {type,appId,stars,ts} agar bisa dikumpulkan pemilik.
+      var RATE_KEY = 'dzyx_ratings_v1';
+      var RATING_ENDPOINT = '';
+      function getMyRatings() {
+        try { return JSON.parse(localStorage.getItem(RATE_KEY) || '{}') || {}; } catch (e) { return {}; }
+      }
+      function setMyRating(id, n) {
+        var r = getMyRatings();
+        r[id] = n;
+        try { localStorage.setItem(RATE_KEY, JSON.stringify(r)); } catch (e) {}
+        if (RATING_ENDPOINT) {
+          try {
+            fetch(RATING_ENDPOINT, {
+              method: 'POST', mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ type: 'rating', appId: id, stars: n, ts: Date.now() })
+            }).catch(function () {});
+          } catch (e) {}
+        }
+      }
+      // Nilai dasar dari data aplikasi (a.rating, a.reviews) digabung dengan nilai pengunjung ini.
+      function ratingInfo(a) {
+        var bc = parseInt(a.reviews, 10) || 0;
+        var ba = bc ? (parseFloat(a.rating) || 0) : 0;
+        var my = getMyRatings()[a.id] || 0;
+        var cnt = bc + (my ? 1 : 0);
+        return { avg: cnt ? (ba * bc + my) / cnt : 0, count: cnt, my: my };
+      }
+      function buildRatingBox(a) {
+        var ri = ratingInfo(a);
+        var row = h('div', { class: 'flex items-center gap-0.5 -ml-1' });
+        [1, 2, 3, 4, 5].forEach(function (n) {
+          var fill = ri.my >= n ? 1 : (ri.my >= n - 0.5 ? 0.5 : 0);
+          row.appendChild(h('button', {
+            type: 'button',
+            'aria-label': n + (lang === 'EN' ? ' star' : ' bintang'),
+            class: 'relative w-8 h-8 flex items-center justify-center',
+            onclick: function (ev) {
+              // sisi kiri bintang = setengah (mis. 4,5), sisi kanan = penuh
+              var r = ev.currentTarget.getBoundingClientRect();
+              var val = (ev.clientX - r.left) < r.width / 2 ? n - 0.5 : n;
+              setMyRating(a.id, val);
+              toast(lang === 'EN' ? 'Thanks! You gave ' + val + ' star(s)' : 'Terima kasih! Kamu memberi ' + val + ' bintang');
+              render(true);
+            }
+          },
+            h('span', { class: 'text-slate-600' }, svgIcon(ICONS.star, 'w-7 h-7')),
+            fill ? h('span', {
+              class: 'absolute left-0 top-0 h-full overflow-hidden text-amber-400 flex items-center',
+              style: 'width:' + (fill * 100) + '%'
+            }, h('span', { class: 'w-8 h-8 shrink-0 flex items-center justify-center' }, svgIcon(ICONS.star, 'w-7 h-7'))) : null
+          ));
+        });
+        return h('div', { class: 'mt-3.5' },
+          h('div', { class: 'flex items-center gap-1.5 text-xs' },
+            ri.count
+              ? [h('span', { class: 'text-amber-400' }, svgIcon(ICONS.star, 'w-3.5 h-3.5')),
+                 h('span', { class: 'font-bold text-amber-400', text: ri.avg.toFixed(1) }),
+                 h('span', { class: 'text-slate-500', text: '(' + ri.count + ')' })]
+              : h('span', { class: 'text-slate-500', text: lang === 'EN' ? 'No ratings yet' : 'Belum ada rating' })
+          ),
+          h('div', { class: 'mt-1.5' }, row),
+          h('div', { class: 'text-[11px] text-slate-500', text: ri.my
+            ? (lang === 'EN' ? 'Your rating: ' + ri.my + ' star(s). Tap another star to change.' : 'Nilaimu: ' + ri.my + ' bintang. Ketuk bintang lain untuk mengubah.')
+            : (lang === 'EN' ? 'Tap a star to rate. Left half of a star = half point (e.g. 4.5).' : 'Ketuk bintang untuk menilai. Sisi kiri bintang = setengah (mis. 4,5).') })
+        );
+      }
+
+      function buildAppCard(a) {
+        var card = h('a', {
+          href: '#app-' + a.id,
+          class: 'app-card gsap-card block p-4 group',
+          onclick: function (ev) {
+            ev.preventDefault();
+            navigateWithSkeleton(function () {
+              location.hash = '#app-' + a.id;
+            });
+          }
+        },
+          h('div', { class: 'flex items-start gap-3.5' },
+            h('div', { class: 'app-icon-box w-16 h-16 rounded-2xl bg-[#161c29] border border-white/10 overflow-hidden shrink-0 flex items-center justify-center shadow-inner' },
+              h('img', {
+                src: iconOf(a),
+                alt: a.name,
+                class: 'w-full h-full object-cover',
+                onerror: function () { this.src = LOGO_SVG; }
+              })
+            ),
+            h('div', { class: 'min-w-0 flex-1' },
+              h('div', { class: 'flex items-start justify-between gap-2' },
+                h('h2', {
+                  class: 'font-display font-bold text-base sm:text-[17px] text-white group-hover:text-sky-400 transition-colors truncate',
+                  text: a.name
+                }),
+                statusBadge(a.status)
+              ),
+              h('div', { class: 'text-xs text-slate-400 mt-0.5 truncate', text: a.dev || 'DZYX Dev' }),
+              (function () {
+                var ri = ratingInfo(a);
+                return h('div', { class: 'flex items-center gap-1.5 mt-1.5 text-xs' },
+                  ri.count
+                    ? [h('span', { class: 'text-amber-400' }, svgIcon(ICONS.star, 'w-3.5 h-3.5')),
+                       h('span', { class: 'font-bold text-amber-400', text: ri.avg.toFixed(1) }),
+                       h('span', { class: 'text-slate-500', text: '(' + ri.count + ')' })]
+                    : h('span', { class: 'text-slate-500', text: lang === 'EN' ? 'No ratings yet' : 'Belum ada rating' })
+                );
+              })()
+            )
+          ),
+          a.tag ? h('p', {
+            class: 'text-xs text-slate-400 mt-3 line-clamp-2 leading-relaxed',
+            text: a.tag
+          }) : null,
+          h('div', { class: 'mt-3.5 pt-3 border-t border-white/[0.06] flex items-center justify-between gap-2' },
+            h('span', {
+              class: 'px-2.5 py-1 rounded-md bg-[#1a1f2b] border border-white/[0.07] font-mono text-[11px] font-semibold text-slate-300',
+              text: a.version ? 'v' + a.version : 'v1.0'
+            }),
+            h('span', {
+              class: 'text-xs font-medium text-slate-400',
+              text: a.size || '16 MB'
+            })
+          )
+        );
+        return card;
+      }
+
+      // HOME VIEW (Semua Aplikasi)
+      function buildHome() {
+        var wrap = h('main', { class: 'max-w-3xl mx-auto px-4 pt-5' });
+        wrap.appendChild(buildBreadcrumb([{ label: t('apps') }]));
+
+        wrap.appendChild(
+          h('div', { class: 'gsap-hero flex items-center gap-3.5 mb-5' },
+            h('div', { class: 'w-11 h-11 rounded-xl bg-[#131824] border border-blue-500/25 flex items-center justify-center text-blue-500 shrink-0 shadow-lg shadow-blue-950/30' },
+              svgIcon(ICONS.grid, 'w-5 h-5')
+            ),
+            h('div', { class: 'min-w-0' },
+              h('h1', { class: 'font-display font-extrabold text-xl sm:text-2xl text-white tracking-tight', text: t('allApps') }),
+              h('p', { class: 'text-xs text-slate-400 mt-0.5 truncate', text: state.apps.length + ' apps • ' + t('subtitle') })
+            )
+          )
+        );
+
+        // Navigation Tabs
+        var tabs = [
+          { id: 'apps', label: t('tabApps'), icon: ICONS.grid },
+          { id: 'status', label: t('tabStatus'), icon: ICONS.tag },
+          { id: 'dev', label: t('tabDev'), icon: ICONS.user }
+        ];
+
+        var tabBar = h('div', { class: 'gsap-hero relative flex items-center gap-6 border-b border-white/[0.08] mb-5' });
+        var indicator = h('span', { class: 'tab-indicator' });
+
+        tabs.forEach(function (tb) {
+          var isAct = activeTab === tb.id;
+          var btn = h('button', {
+            type: 'button',
+            'data-tab': tb.id,
+            class: 'relative py-3 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold transition-colors ' +
+              (isAct ? 'text-white' : 'text-slate-400 hover:text-slate-200'),
+            onclick: function () {
+              if (activeTab === tb.id) return;
+              activeTab = tb.id;
+              navigateWithSkeleton(function () { render(); });
+            }
+          },
+            h('span', { class: isAct ? 'text-blue-500' : 'text-slate-500' }, svgIcon(tb.icon, 'w-4 h-4')),
+            h('span', { text: tb.label })
+          );
+          tabBar.appendChild(btn);
+        });
+        tabBar.appendChild(indicator);
+        wrap.appendChild(tabBar);
+
+        requestAnimationFrame(function () {
+          var activeBtn = tabBar.querySelector('[data-tab="' + activeTab + '"]');
+          if (activeBtn) {
+            indicator.style.left = activeBtn.offsetLeft + 'px';
+            indicator.style.width = activeBtn.offsetWidth + 'px';
+          }
+        });
+
+        if (editing !== null && isOwner) {
+          wrap.appendChild(buildForm());
+        }
+
+        if (activeTab === 'dev') {
+          wrap.appendChild(
+            h('div', { class: 'gsap-card p-5 rounded-2xl bg-[#12151c] border border-white/[0.08] space-y-4' },
+              h('div', { class: 'flex items-center gap-4' },
+                h('img', { src: LOGO_SVG, alt: 'DZYX Dev', class: 'w-16 h-16 rounded-2xl border border-blue-500/30' }),
+                h('div', null,
+                  h('h2', { class: 'font-display font-bold text-lg text-white', text: 'DZYX Dev' }),
+                  h('p', { class: 'text-xs text-slate-400', text: 'Pengembang Aplikasi Utilitas & Produktivitas Android' }),
+                  h('div', { class: 'flex items-center gap-2 mt-2' },
+                    h('span', { class: 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-500/15 text-blue-400 border border-blue-500/30', text: 'Verified Creator' }),
+                    h('span', { class: 'px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-white/5 text-slate-300', text: state.apps.length + ' Rilis' })
+                  )
+                )
+              ),
+              h('p', {
+                class: 'text-sm text-slate-300 leading-relaxed',
+                text: 'Fokus membangun alat Android ringan, bebas iklan mengganggu, dan mempermudah aktivitas harian pengguna langsung dari layar ponsel.'
+              })
+            )
+          );
+          return wrap;
+        }
+
+        if (activeTab === 'status') {
+          var filterRow = h('div', { class: 'gsap-hero flex items-center gap-2 flex-wrap mb-4' });
+          ['ALL', 'Rilis', 'Beta', 'Pengembangan'].forEach(function (st) {
+            var active = statusFilter === st;
+            filterRow.appendChild(
+              h('button', {
+                type: 'button',
+                class: 'btn-motion px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition ' +
+                  (active ? 'bg-blue-600 border-blue-500 text-white shadow-md shadow-blue-600/25' : 'bg-[#12151c] border-white/[0.08] text-slate-400 hover:text-white'),
+                text: st === 'ALL' ? 'Semua Status' : st,
+                onclick: function () {
+                  statusFilter = st;
+                  render();
+                }
+              })
+            );
+          });
+          wrap.appendChild(filterRow);
+        }
+
+        var q = searchQuery.trim().toLowerCase();
+        var filtered = state.apps.filter(function (a) {
+          if (activeTab === 'status' && statusFilter !== 'ALL' && (a.status || 'Rilis') !== statusFilter) return false;
+          if (!q) return true;
+          return (
+            String(a.name || '').toLowerCase().indexOf(q) !== -1 ||
+            String(a.tag || '').toLowerCase().indexOf(q) !== -1 ||
+            String(a.pkg || '').toLowerCase().indexOf(q) !== -1 ||
+            (a.features || []).some(function (f) { return String(f).toLowerCase().indexOf(q) !== -1; })
+          );
+        });
+
+        if (!filtered.length) {
+          wrap.appendChild(
+            h('div', { class: 'gsap-card p-10 rounded-2xl bg-[#12151c] border border-dashed border-white/10 text-center' },
+              h('div', { class: 'font-display font-bold text-base text-white', text: t('emptyTitle') }),
+              h('p', { class: 'text-xs text-slate-400 mt-1', text: t('emptyDesc') })
+            )
+          );
+        } else {
+          var grid = h('div', { id: 'kxGrid', class: 'grid grid-cols-1 gap-3.5' });
+          filtered.forEach(function (a) {
+            grid.appendChild(buildAppCard(a));
+          });
+          wrap.appendChild(grid);
+        }
+
+        return wrap;
+      }
+
+      // ---- Pesan & request pengunjung ----
+      function loadRequests() {
+        try {
+          var l = JSON.parse(localStorage.getItem(REQ_KEY) || '[]');
+          return Array.isArray(l) ? l : [];
+        } catch (e) { return []; }
+      }
+      function saveRequests(list) {
+        try { localStorage.setItem(REQ_KEY, JSON.stringify(list)); } catch (e) { /* abaikan */ }
+      }
+
+      // LANDING PAGE (tombol Home)
+      function buildLandingPage() {
+        var wrap = h('main', { class: 'max-w-3xl mx-auto px-4 pt-8 pb-6' });
+
+        wrap.appendChild(
+          h('div', { class: 'gsap-hero text-center space-y-3' },
+            h('img', { src: LOGO_SVG, alt: 'DZYX', class: 'w-20 h-20 mx-auto rounded-3xl border border-blue-500/30 shadow-lg shadow-blue-900/30' }),
+            h('h1', { class: 'font-display font-extrabold text-3xl text-white tracking-tight', text: 'DZYX' }),
+            h('p', { class: 'text-sm text-slate-400 leading-relaxed max-w-md mx-auto', text: 'Tempat karya DZYX Dev: aplikasi Android (APK), alat bantu, dan game buatan sendiri. Semua dirangkum dalam satu katalog.' })
+          )
+        );
+
+        // Dua tombol jalur
+        wrap.appendChild(
+          h('div', { class: 'gsap-hero my-7 flex flex-col sm:flex-row items-stretch justify-center gap-3' },
+            h('button', {
+              type: 'button',
+              class: 'btn-motion btn-glow-blue flex-1 h-12 px-5 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-lg shadow-blue-600/25',
+              onclick: function () { switchView('apps'); }
+            }, svgIcon(ICONS.grid, 'w-4 h-4'), 'Lihat Katalog Aplikasi'),
+            h('button', {
+              type: 'button',
+              class: 'btn-motion flex-1 h-12 px-5 rounded-2xl bg-[#12151c] border border-white/10 hover:border-blue-500/40 text-white font-bold text-sm inline-flex items-center justify-center gap-2',
+              onclick: function () { switchView('request'); }
+            }, svgIcon(ICONS.chat, 'w-4 h-4'), 'Request & Kirim Pesan')
+          )
+        );
+
+        wrap.appendChild(
+          h('div', { class: 'gsap-hero flex items-center gap-2.5 pb-3 mb-4 border-b border-white/[0.07]' },
+            h('span', { class: 'text-blue-500' }, svgIcon(ICONS.android, 'w-4 h-4')),
+            h('h2', { class: 'font-display font-bold text-lg text-white', text: 'Karya DZYX' })
+          )
+        );
+
+        var list = h('div', { class: 'space-y-3' });
+
+        // Aplikasi dari katalog (otomatis ikut bertambah saat Anda upload APK baru)
+        state.apps.forEach(function (a) {
+          var cats = catList(a).map(function (id) { return '+' + catLabel(id); }).join('');
+          list.appendChild(
+            h('button', {
+              type: 'button',
+              class: 'app-card gsap-card w-full p-4 text-left block',
+              onclick: function () {
+                navigateWithSkeleton(function () { location.hash = '#app-' + a.id; });
+              }
+            },
+              h('div', { class: 'flex items-center justify-between gap-2' },
+                h('div', { class: 'font-display font-bold text-base text-white truncate', text: a.name }),
+                h('span', { class: 'text-[10px] font-mono uppercase text-blue-400 shrink-0', text: 'APK' + (a.version ? ' • v' + a.version : '') })
+              ),
+              h('p', { class: 'text-xs text-slate-400 mt-1.5 leading-relaxed', text: a.tag || a.desc || '' }),
+              cats ? h('div', { class: 'text-[11px] font-mono text-sky-400 mt-2', text: cats }) : null
+            )
+          );
+        });
+
+        // Karya lain di luar katalog
+        list.appendChild(
+          h('button', {
+            type: 'button',
+            class: 'app-card gsap-card w-full p-4 text-left block',
+            onclick: function () { switchView('tools'); }
+          },
+            h('div', { class: 'flex items-center justify-between gap-2' },
+              h('div', { class: 'font-display font-bold text-base text-white', text: 'DZYX Downloader' }),
+              h('span', { class: 'text-[10px] font-mono uppercase text-blue-400 shrink-0', text: 'WEB' })
+            ),
+            h('p', { class: 'text-xs text-slate-400 mt-1.5 leading-relaxed', text: 'Alat unduh media dari TikTok, Instagram, YouTube, dan Spotify, langsung dari halaman ini.' })
+          )
+        );
+        list.appendChild(
+          h('div', { class: 'app-card gsap-card w-full p-4 text-left block' },
+            h('div', { class: 'flex items-center justify-between gap-2' },
+              h('div', { class: 'font-display font-bold text-base text-white', text: 'Cyber Vanguard Omega Survival' }),
+              h('span', { class: 'text-[10px] font-mono uppercase text-amber-400 shrink-0', text: 'GAME • DEV' })
+            ),
+            h('p', { class: 'text-xs text-slate-400 mt-1.5 leading-relaxed', text: 'Game survival shooter bertema cyber dengan boss bertingkat, pilihan kapal dan senjata, serta peringkat skor. Masih dalam pengembangan.' })
+          )
+        );
+        wrap.appendChild(list);
+
+        wrap.appendChild(
+          h('div', { class: 'gsap-card mt-6 text-center' },
+            h('a', {
+              href: WA_CHANNEL,
+              target: '_blank',
+              rel: 'noopener noreferrer',
+              class: 'text-xs font-semibold text-sky-400 hover:text-sky-300 underline',
+              text: 'Ikuti Saluran WhatsApp DZYX untuk kabar terbaru'
+            })
+          )
+        );
+        return wrap;
+      }
+
+      // REQUEST / PESAN PAGE
+      function buildRequestPage() {
+        var wrap = h('main', { class: 'max-w-3xl mx-auto px-4 pt-5 pb-6' });
+        wrap.appendChild(buildBreadcrumb([{ label: 'Request & Pesan' }]));
+
+        wrap.appendChild(
+          h('div', { class: 'gsap-hero flex items-center gap-3.5 mb-5' },
+            h('div', { class: 'w-11 h-11 rounded-xl bg-[#131824] border border-blue-500/25 flex items-center justify-center text-blue-500 shrink-0' },
+              svgIcon(ICONS.chat, 'w-5 h-5')
+            ),
+            h('div', { class: 'min-w-0' },
+              h('h1', { class: 'font-display font-extrabold text-xl sm:text-2xl text-white tracking-tight', text: 'Request & Pesan' }),
+              h('p', { class: 'text-xs text-slate-400 mt-0.5', text: 'Mau APK apa selanjutnya? Tulis request atau pesanmu di sini.' })
+            )
+          )
+        );
+
+        var inputCls = 'w-full h-11 px-3.5 rounded-xl bg-[#0a0c10] border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition';
+        var typeSel = h('select', { class: inputCls });
+        ['Request APK', 'Saran', 'Pesan'].forEach(function (t0) { typeSel.appendChild(h('option', { value: t0, text: t0 })); });
+        var nameIn = h('input', { type: 'text', maxlength: '40', placeholder: 'Nama (opsional)', class: inputCls });
+        var contactIn = h('input', { type: 'text', maxlength: '60', placeholder: 'Kontak WhatsApp / email (opsional)', class: inputCls });
+        var textIn = h('textarea', {
+          maxlength: '500',
+          placeholder: 'Tulis request aplikasi atau pesanmu...',
+          class: 'w-full min-h-[120px] p-3.5 rounded-xl bg-[#0a0c10] border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition'
+        });
+
+        function submitReq() {
+          var text = textIn.value.trim();
+          if (text.length < 5) { toast('Tulis pesan minimal 5 karakter', true); return; }
+          if (Date.now() < reqCooldownUntil) { toast('Tunggu sebentar sebelum mengirim lagi', true); return; }
+          reqCooldownUntil = Date.now() + 30000;
+          var item = {
+            id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+            type: typeSel.value,
+            name: nameIn.value.trim().slice(0, 40),
+            contact: contactIn.value.trim().slice(0, 60),
+            text: text.slice(0, 500),
+            ts: new Date().toISOString().slice(0, 16).replace('T', ' ')
+          };
+          var all = loadRequests();
+          all.unshift(item);
+          saveRequests(all.slice(0, 200));
+          if (REQUEST_ENDPOINT) {
+            try {
+              fetch(REQUEST_ENDPOINT, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(item)
+              }).catch(function () { /* abaikan */ });
+            } catch (e) { /* abaikan */ }
+          }
+          textIn.value = '';
+          toast('Terkirim! Terima kasih atas request-nya.');
+          if (isOwner) render(true);
+        }
+
+        wrap.appendChild(
+          h('div', { class: 'gsap-card p-5 rounded-2xl bg-[#12151c] border border-white/[0.08] space-y-3.5' },
+            typeSel, nameIn, contactIn, textIn,
+            h('button', {
+              type: 'button',
+              class: 'btn-motion btn-glow-blue w-full h-11 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm',
+              text: 'Kirim',
+              onclick: submitReq
+            }),
+            h('p', { class: 'text-[11px] text-slate-500 leading-relaxed', text: 'Pesanmu bersifat pribadi dan hanya dapat dibaca oleh pemilik.' })
+          )
+        );
+
+        // Kotak pesan: hanya tampil di mode pemilik
+        if (isOwner) {
+          var msgs = loadRequests();
+          wrap.appendChild(
+            h('div', { class: 'gsap-hero flex items-center gap-2.5 pb-3 mt-7 mb-4 border-b border-white/[0.07]' },
+              h('span', { class: 'text-blue-500' }, svgIcon(ICONS.chat, 'w-4 h-4')),
+              h('h2', { class: 'font-display font-bold text-lg text-white', text: 'Kotak Pesan (' + msgs.length + ')' })
+            )
+          );
+          if (!REQUEST_ENDPOINT) {
+            wrap.appendChild(
+              h('div', { class: 'mb-3 p-3 rounded-xl bg-amber-950/25 border border-amber-500/30 text-[11px] text-amber-300 leading-relaxed',
+                text: 'Catatan pemilik: saat ini pesan hanya tersimpan di perangkat yang dipakai pengirim. Pesan dari HP orang lain baru masuk ke sini jika REQUEST_ENDPOINT dihubungkan ke layanan penerima pesan.' })
+            );
+          }
+          if (!msgs.length) {
+            wrap.appendChild(h('div', { class: 'p-6 rounded-2xl border border-dashed border-white/10 text-center text-xs text-slate-400', text: 'Belum ada pesan.' }));
+          } else {
+            var box = h('div', { class: 'space-y-3' });
+            msgs.forEach(function (m) {
+              box.appendChild(
+                h('div', { class: 'p-4 rounded-2xl bg-[#12151c] border border-white/[0.08] space-y-2' },
+                  h('div', { class: 'flex items-center justify-between gap-2' },
+                    h('span', { class: 'px-2 py-0.5 rounded bg-blue-500/15 text-blue-400 border border-blue-500/30 text-[10px] font-bold uppercase', text: m.type || 'Pesan' }),
+                    h('span', { class: 'text-[11px] font-mono text-slate-500', text: m.ts || '' })
+                  ),
+                  h('div', { class: 'text-sm text-slate-200 whitespace-pre-wrap break-words', text: m.text }),
+                  h('div', { class: 'flex items-center justify-between gap-2 text-[11px] text-slate-400' },
+                    h('span', { class: 'truncate', text: (m.name || 'Anonim') + (m.contact ? ' • ' + m.contact : '') }),
+                    h('button', {
+                      type: 'button',
+                      class: 'text-red-300 hover:text-red-200 font-semibold shrink-0',
+                      text: 'Hapus',
+                      onclick: function (ev) {
+                        var b = ev.currentTarget;
+                        if (b.getAttribute('data-sure') !== '1') {
+                          b.setAttribute('data-sure', '1');
+                          b.textContent = 'Yakin?';
+                          return;
+                        }
+                        saveRequests(loadRequests().filter(function (x) { return x.id !== m.id; }));
+                        render(true);
+                      }
+                    })
+                  )
+                )
+              );
+            });
+            wrap.appendChild(box);
+          }
+        }
+        return wrap;
+      }
+
+      // SEARCH PAGE VIEW (sesuai edited-image_2.png)
+      function buildSearchPage() {
+        var wrap = h('main', { class: 'max-w-3xl mx-auto px-4 pt-5' });
+        wrap.appendChild(buildBreadcrumb([{ label: 'Pencarian' }]));
+
+        wrap.appendChild(
+          h('div', { class: 'gsap-hero flex items-center gap-3.5 mb-5' },
+            h('div', { class: 'w-11 h-11 rounded-xl bg-[#131824] border border-blue-500/25 flex items-center justify-center text-blue-500 shrink-0' },
+              svgIcon(ICONS.search, 'w-5 h-5')
+            ),
+            h('div', { class: 'min-w-0' },
+              h('h1', { class: 'font-display font-extrabold text-xl sm:text-2xl text-white tracking-tight', text: t('searchTitle') }),
+              h('p', { class: 'text-xs text-slate-400 mt-0.5', text: t('searchSub') })
+            )
+          )
+        );
+
+        var sIn = h('input', {
+          type: 'search',
+          value: searchQuery,
+          placeholder: 'Cari nama aplikasi, game, atau mod...',
+          class: 'w-full h-12 pl-11 pr-4 rounded-2xl bg-[#12151c] border border-white/[0.08] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition',
+          oninput: function (ev) {
+            searchQuery = ev.target.value;
+            render(true);
+          }
+        });
+        wrap.appendChild(
+          h('div', { class: 'gsap-hero relative mb-4' },
+            h('span', { class: 'absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none' },
+              svgIcon(ICONS.search, 'w-4 h-4')
+            ),
+            sIn
+          )
+        );
+
+        var chips = ['SEMUA'].concat(CATS.map(function (c) { return c.id; }));
+        var chipRow = h('div', { class: 'gsap-hero flex items-center gap-2.5 flex-wrap mb-7' });
+        chips.forEach(function (ch) {
+          var isAct = searchCatFilter === ch;
+          chipRow.appendChild(
+            h('button', {
+              type: 'button',
+              class: 'btn-motion px-5 py-3 rounded-2xl text-[13px] font-extrabold tracking-wide uppercase border transition ' +
+                (isAct ? 'bg-blue-600 border-blue-500 text-white shadow-lg shadow-blue-600/30' : 'bg-[#12151c] border-white/[0.07] text-slate-300 hover:text-white'),
+              text: ch,
+              onclick: function () {
+                searchCatFilter = ch;
+                render(true);
+              }
+            })
+          );
+        });
+        wrap.appendChild(chipRow);
+
+        var q = searchQuery.trim().toLowerCase();
+        if (q || searchCatFilter !== 'SEMUA') {
+          var results = state.apps.filter(function (a) {
+            if (searchCatFilter !== 'SEMUA' && catList(a).indexOf(searchCatFilter) === -1) return false;
+            if (!q) return true;
+            return (
+              String(a.name || '').toLowerCase().indexOf(q) !== -1 ||
+              String(a.tag || '').toLowerCase().indexOf(q) !== -1 ||
+              String(a.pkg || '').toLowerCase().indexOf(q) !== -1 ||
+              String(a.category || '').toLowerCase().indexOf(q) !== -1
+            );
+          });
+          if (results.length) {
+            var resGrid = h('div', { class: 'space-y-3 mb-7' });
+            results.forEach(function (a) { resGrid.appendChild(buildAppCard(a)); });
+            wrap.appendChild(resGrid);
+          } else {
+            wrap.appendChild(
+              h('div', { class: 'gsap-card p-8 rounded-2xl bg-[#12151c] border border-dashed border-white/10 text-center mb-7' },
+                h('div', { class: 'font-display font-bold text-base text-white', text: t('emptyTitle') }),
+                h('p', { class: 'text-xs text-slate-400 mt-1', text: t('emptyDesc') })
+              )
+            );
+          }
+        }
+
+        // Section Jelajahi
+        wrap.appendChild(
+          h('div', { class: 'gsap-hero flex items-center gap-2.5 pb-3 mb-4 border-b border-white/[0.07]' },
+            h('span', { class: 'text-blue-500' }, svgIcon(ICONS.search, 'w-4 h-4')),
+            h('h2', { class: 'font-display font-bold text-lg text-white', text: lang === 'EN' ? 'Explore' : 'Jelajahi' })
+          )
+        );
+
+        var exList = h('div', { class: 'space-y-3' });
+        ['PERSONALISASI', 'ENHANCER', 'GAMES', 'TOOLS', 'SOCIAL', 'AI'].forEach(function (id) {
+          var c = CATS.filter(function (x) { return x.id === id; })[0];
+          exList.appendChild(
+            h('button', {
+              type: 'button',
+              class: 'app-card gsap-card w-full px-5 py-4 text-left flex items-center justify-between gap-3',
+              onclick: function () {
+                searchCatFilter = c.id;
+                render(true);
+                window.scrollTo(0, 0);
+              }
+            },
+              h('div', null,
+                h('div', { class: 'font-display font-bold text-base text-white', text: c.title }),
+                h('div', { class: 'text-sm text-slate-400 mt-1', text: c.desc })
+              ),
+              h('span', { class: 'text-slate-400 shrink-0' }, svgIcon(ICONS.extLink, 'w-4 h-4'))
+            )
+          );
+        });
+        wrap.appendChild(exList);
+
+        return wrap;
+      }
+
+      // DOWNLOADER / TOOLS PAGE VIEW (sesuai 44516.jpg)
+      function buildToolsPage() {
+        var wrap = h('main', { class: 'max-w-3xl mx-auto px-4 pt-5' });
+        wrap.appendChild(buildBreadcrumb([{ label: t('toolsTitle') }]));
+
+        wrap.appendChild(
+          h('div', { class: 'gsap-hero flex items-center gap-3.5 mb-5 pb-5 border-b border-white/[0.07]' },
+            h('div', { class: 'w-11 h-11 rounded-xl bg-[#131824] border border-blue-500/25 flex items-center justify-center text-blue-500 shrink-0' },
+              svgIcon(ICONS.dlCircle, 'w-5 h-5')
+            ),
+            h('div', null,
+              h('h1', { class: 'font-display font-extrabold text-xl sm:text-2xl text-white tracking-tight', text: t('toolsTitle') }),
+              h('p', { class: 'text-xs text-slate-400 mt-0.5 leading-relaxed', text: t('toolsSub') })
+            )
+          )
+        );
+
+        var platforms = [
+          {
+            id: 'tiktok',
+            name: 'TikTok Downloader',
+            desc: 'Download video HD tanpa watermark dalam hitungan detik.',
+            color: 'text-sky-400'
+          },
+          {
+            id: 'ig',
+            name: 'Instagram Downloader',
+            desc: 'Download Profile, Reels, Stories, & Feed secara detail.',
+            color: 'text-pink-400'
+          },
+          {
+            id: 'yt',
+            name: 'YouTube Downloader',
+            desc: 'Download video kualitas HD & audio MP3/M4A YouTube tanpa batasan.',
+            color: 'text-red-400'
+          },
+          {
+            id: 'sp',
+            name: 'Spotify Downloader',
+            desc: 'Download lagu Spotify favorit Anda ke format audio MP3 HQ.',
+            color: 'text-emerald-400'
+          }
+        ];
+
+        var list = h('div', { class: 'rounded-2xl bg-[#12151c] border border-white/[0.08] divide-y divide-white/[0.06] overflow-hidden' });
+        platforms.forEach(function (pl) {
+          var isSelected = activeToolModal === pl.id;
+          var itemWrap = h('div', { class: 'p-4 transition hover:bg-white/[0.02]' },
+            h('button', {
+              type: 'button',
+              class: 'w-full flex items-center justify-between gap-3.5 text-left',
+              onclick: function () {
+                activeToolModal = isSelected ? null : pl.id;
+                render(true);
+              }
+            },
+              h('div', { class: 'flex items-center gap-3.5 min-w-0' },
+                h('div', { class: 'w-12 h-12 rounded-xl bg-[#161c29] border border-white/[0.07] flex items-center justify-center shrink-0 ' + pl.color },
+                  svgIcon(ICONS.download, 'w-5 h-5')
+                ),
+                h('div', { class: 'min-w-0' },
+                  h('div', { class: 'font-display font-bold text-sm sm:text-base text-white', text: pl.name }),
+                  h('div', { class: 'text-xs text-slate-400 mt-0.5 leading-relaxed', text: pl.desc })
+                )
+              ),
+              h('span', { class: 'text-slate-500 shrink-0 transition-transform ' + (isSelected ? 'rotate-90 text-blue-400' : '') },
+                svgIcon(ICONS.chevRight, 'w-4 h-4')
+              )
+            )
+          );
+
+          if (isSelected) {
+            var initialVal = toolState.platform === pl.id ? toolState.url : '';
+            var urlIn = h('input', {
+              type: 'url',
+              value: initialVal,
+              placeholder: 'Tempel tautan ' + pl.name.split(' ')[0] + ' di sini...',
+              class: 'flex-1 h-10 px-3 rounded-xl bg-[#0a0c10] border border-white/15 text-xs text-white focus:outline-none focus:border-blue-500',
+              onkeydown: function (ev) {
+                if (ev.key === 'Enter') {
+                  ev.preventDefault();
+                  processDownloader(pl.id, urlIn.value);
+                }
+              }
+            });
+
+            var actionBox = h('div', { class: 'mt-3.5 pt-3.5 border-t border-white/[0.06] space-y-3' },
+              h('div', { class: 'flex gap-2' },
+                urlIn,
+                h('button', {
+                  type: 'button',
+                  disabled: toolState.loading && toolState.platform === pl.id,
+                  class: 'btn-motion btn-glow-blue h-10 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-xs font-bold shrink-0',
+                  text: (toolState.loading && toolState.platform === pl.id)
+                    ? (lang === 'EN' ? 'Loading...' : 'Memproses...')
+                    : (pl.id === 'tiktok' ? (lang === 'EN' ? 'Process' : 'Proses') : (lang === 'EN' ? 'Download' : 'Unduh')),
+                  onclick: function () {
+                    processDownloader(pl.id, urlIn.value);
+                  }
+                })
+              )
+            );
+
+            // Skeleton Loading Shimmer saat fetch API
+            if (toolState.loading && toolState.platform === pl.id) {
+              actionBox.appendChild(
+                h('div', { class: 'p-3.5 rounded-xl bg-[#0d1016] border border-white/[0.06] space-y-3' },
+                  h('div', { class: 'flex items-center gap-3' },
+                    h('div', { class: 'skeleton-box w-14 h-14 rounded-xl shrink-0' }),
+                    h('div', { class: 'flex-1 space-y-2' },
+                      h('div', { class: 'skeleton-box h-4 w-3/4' }),
+                      h('div', { class: 'skeleton-box h-3 w-1/2' })
+                    )
+                  ),
+                  h('div', { class: 'skeleton-box h-9 w-full rounded-xl' })
+                )
+              );
+            }
+
+            // Kartu Hasil Pratinjau & Tombol Unduh Asli
+            if (!toolState.loading && toolState.platform === pl.id && toolState.result) {
+              var res = toolState.result;
+              var dlBtns = h('div', { class: 'grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1' });
+              res.downloads.forEach(function (dl) {
+                dlBtns.appendChild(
+                  h('button', {
+                    type: 'button',
+                    class: 'btn-motion ' + (dl.pri ? 'btn-glow-blue bg-blue-600 hover:bg-blue-500 text-white' : 'btn-glow-subtle bg-[#161b26] hover:bg-[#1e2534] text-slate-200 border border-white/10') +
+                      ' h-10 px-3.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2',
+                    onclick: function () {
+                      if (dl.run) { dl.run(); } else { triggerDirectDownload(dl.url, dl.file); }
+                    }
+                  }, svgIcon(ICONS.download, 'w-4 h-4'), dl.label)
+                );
+              });
+
+              actionBox.appendChild(
+                h('div', { class: 'p-4 rounded-xl bg-[#0d1016] border border-blue-500/30 space-y-3 shadow-lg' },
+                  h('div', { class: 'flex items-center gap-3' },
+                    h('img', {
+                      src: res.thumb || LOGO_SVG,
+                      alt: res.title,
+                      class: 'w-14 h-14 rounded-xl object-cover bg-[#161c29] border border-white/10 shrink-0',
+                      onerror: function () { this.src = LOGO_SVG; }
+                    }),
+                    h('div', { class: 'min-w-0 flex-1' },
+                      h('div', { class: 'flex items-center gap-2' },
+                        h('span', { class: 'px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold uppercase', text: 'READY' }),
+                        h('span', { class: 'text-[11px] font-mono text-slate-400', text: res.duration })
+                      ),
+                      h('div', { class: 'font-display font-bold text-xs sm:text-sm text-white truncate mt-1', text: res.title }),
+                      h('div', { class: 'text-[11px] text-slate-400 truncate', text: res.author })
+                    )
+                  ),
+                  dlBtns,
+                  h('div', { class: 'flex items-center justify-between pt-2 border-t border-white/[0.06] text-[11px]' },
+                    h('button', {
+                      type: 'button',
+                      class: 'text-sky-400 hover:text-sky-300 font-semibold',
+                      text: lang === 'EN' ? 'Copy Media Link' : 'Salin Tautan Media',
+                      onclick: function () {
+                        copyTextSafe((res.downloads[0] && res.downloads[0].url) || toolState.url);
+                      }
+                    }),
+                    res.fallbackUrl ? h('a', {
+                      href: res.fallbackUrl,
+                      target: '_blank',
+                      rel: 'noopener noreferrer',
+                      class: 'text-slate-400 hover:text-white underline',
+                      text: lang === 'EN' ? 'Mirror Server ↗' : 'Server Alternatif ↗'
+                    }) : null
+                  )
+                )
+              );
+            }
+
+            // Fallback Error Card jika API terblokir / gagal
+            if (!toolState.loading && toolState.platform === pl.id && toolState.error) {
+              var errObj = toolState.error;
+              actionBox.appendChild(
+                h('div', { class: 'p-4 rounded-xl bg-amber-950/25 border border-amber-500/30 space-y-2.5' },
+                  h('div', { class: 'text-xs font-semibold text-amber-300', text: errObj.msg }),
+                  errObj.fallbackUrl ? h('a', {
+                    href: errObj.fallbackUrl,
+                    target: '_blank',
+                    rel: 'noopener noreferrer',
+                    class: 'btn-motion btn-glow-blue w-full h-10 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold inline-flex items-center justify-center gap-2'
+                  }, svgIcon(ICONS.download, 'w-4 h-4'), errObj.fallbackLabel) : h('button', {
+                    type: 'button',
+                    class: 'btn-motion btn-glow-blue w-full h-10 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold inline-flex items-center justify-center gap-2',
+                    text: lang === 'EN' ? 'Try Again' : 'Coba Lagi',
+                    onclick: function () { processDownloader(pl.id, toolState.url || urlIn.value); }
+                  })
+                )
+              );
+            }
+
+            if (!toolState.loading && toolState.platform === pl.id && toolState.embed) {
+              actionBox.appendChild(
+                h('div', { class: 'p-3 rounded-xl bg-[#0d1016] border border-blue-500/30 space-y-2.5' },
+                  h('div', { class: 'text-[11px] text-emerald-300 font-semibold leading-relaxed',
+                    text: lang === 'EN' ? 'Link is filled in automatically. If the box is empty, paste it (already copied), then tap download.' : 'Tautan diisi otomatis. Jika kolom masih kosong, tempel saja (sudah tersalin), lalu tekan unduh.' }),
+                  h('iframe', {
+                    src: toolState.embed.src,
+                    class: 'w-full rounded-xl bg-white border border-white/10',
+                    style: 'height:70vh;min-height:460px',
+                    allow: 'clipboard-read; clipboard-write; fullscreen',
+                    referrerpolicy: 'no-referrer-when-downgrade'
+                  }),
+                  h('div', { class: 'flex items-center justify-between text-[11px]' },
+                    h('button', {
+                      type: 'button',
+                      class: 'text-slate-300 hover:text-white font-semibold',
+                      text: lang === 'EN' ? 'Close' : 'Tutup',
+                      onclick: function () {
+                        toolState = { loading: false, platform: pl.id, url: toolState.url, result: null, error: null };
+                        render(true);
+                      }
+                    }),
+                    h('button', {
+                      type: 'button',
+                      class: 'text-sky-400 hover:text-sky-300 font-semibold',
+                      text: lang === 'EN' ? 'Copy link again' : 'Salin tautan lagi',
+                      onclick: function () { copyTextSafe(toolState.url); }
+                    }),
+                    h('a', {
+                      href: toolState.embed.src,
+                      target: '_blank',
+                      rel: 'noopener noreferrer',
+                      class: 'text-slate-400 hover:text-white underline',
+                      text: lang === 'EN' ? 'Blank? Open in new tab ↗' : 'Kosong? Buka di tab baru ↗'
+                    })
+                  )
+                )
+              );
+            }
+
+            itemWrap.appendChild(actionBox);
+          }
+          list.appendChild(itemWrap);
+        });
+
+        wrap.appendChild(list);
+        return wrap;
+      }
+
+      // USER DASHBOARD PAGE VIEW (sesuai 44517.jpg)
+      function buildUserPage() {
+        var wrap = h('main', { class: 'max-w-3xl mx-auto px-4 pt-5 space-y-4' });
+        wrap.appendChild(buildBreadcrumb([{ label: t('userPageTitle') }]));
+
+        // Welcome Card
+        wrap.appendChild(
+          h('div', { class: 'gsap-hero p-5 rounded-2xl bg-[#12151c] border border-white/[0.08] space-y-4' },
+            h('div', null,
+              h('h1', { class: 'font-display font-extrabold text-xl sm:text-2xl text-white', text: t('userPageTitle') }),
+              h('p', { class: 'text-xs text-slate-400 mt-1' },
+                t('welcomeBack') + ' ',
+                h('span', { class: 'text-blue-400 font-semibold', text: isOwner ? 'DZYX Admin' : 'Guest' })
+              )
+            ),
+            h('button', {
+              type: 'button',
+              class: 'w-full p-3.5 rounded-xl bg-[#171b24] border border-white/[0.07] flex items-center justify-between text-left hover:border-blue-500/40 transition',
+              onclick: function () {
+                if (isOwner) setOwnerMode(false);
+              }
+            },
+              h('div', { class: 'flex items-center gap-3' },
+                h('div', { class: 'w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white font-extrabold text-sm' },
+                  isOwner ? 'DZ' : 'G'
+                ),
+                h('div', null,
+                  h('div', { class: 'text-sm font-bold text-white', text: isOwner ? 'DZYX Admin' : 'Guest' }),
+                  h('div', { class: 'text-[10px] font-mono uppercase tracking-wider text-blue-400', text: isOwner ? 'OWNER • ADMIN' : 'GUEST' })
+                )
+              ),
+              h('span', { class: 'text-slate-400' }, svgIcon(ICONS.chevRight, 'w-4 h-4'))
+            )
+          )
+        );
+
+        // Blue Gradient Banner (seperti Upgrade VIP banner)
+        if (isOwner) wrap.appendChild(
+          h('div', { class: 'gsap-card p-5 rounded-2xl bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-500 text-white shadow-xl shadow-blue-900/30 space-y-3' },
+            h('h2', { class: 'font-display font-extrabold text-lg', text: isOwner ? 'Mode Pemilik Aktif' : 'Akses Kelola Katalog' }),
+            h('p', {
+              class: 'text-xs text-blue-100 max-w-md leading-relaxed',
+              text: isOwner
+                ? 'Anda dapat menambahkan aplikasi APK baru, memperbarui versi, dan mengunggah tangkapan layar.'
+                : 'Pengunjung umum hanya memiliki akses baca. Masuk sebagai Pemilik DZYX untuk mengunggah karya APK.'
+            }),
+            h('button', {
+              type: 'button',
+              class: 'btn-motion px-4 py-2.5 rounded-full bg-white text-blue-600 font-bold text-xs inline-flex items-center gap-1.5 shadow',
+              text: isOwner ? '+ Tambah Karya Sekarang →' : 'Masuk Pemilik →',
+              onclick: function () {
+                if (isOwner) {
+                  currentView = 'apps';
+                  startEdit(null);
+                } else {
+                  loginModalOpen = true;
+                  render(true);
+                }
+              }
+            })
+          )
+        );
+
+        // Stats Card
+        wrap.appendChild(
+          h('div', { class: 'gsap-card p-5 rounded-2xl bg-[#12151c] border border-white/[0.08] space-y-4' },
+            h('div', { class: 'flex items-center justify-between text-[11px] font-mono text-slate-400 pb-3 border-b border-white/[0.06]' },
+              h('span', { text: 'STATUS: ' + (isOwner ? 'VERIFIED OWNER' : 'READ-ONLY VISITOR') }),
+              h('span', { text: 'KATALOG: AKTIF' })
+            ),
+            h('div', { class: 'flex items-center justify-between' },
+              h('div', null,
+                h('div', { class: 'text-[11px] font-bold uppercase tracking-wider text-blue-400', text: 'TOTAL KARYA APK' }),
+                h('div', { class: 'font-display font-extrabold text-3xl text-white mt-1', text: state.apps.length + ' Apps' })
+              ),
+              h('div', { class: 'w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-300' },
+                svgIcon(ICONS.android, 'w-5 h-5')
+              )
+            )
+          )
+        );
+
+        return wrap;
+      }
+
+      // DETAIL VIEW (#app-<id>)
+      function buildDetail(a) {
+        var wrap = h('main', { class: 'max-w-3xl mx-auto px-4 pt-5' });
+        wrap.appendChild(buildBreadcrumb([
+          { label: t('apps'), href: '#' },
+          { label: a.name }
+        ]));
+
+        wrap.appendChild(
+          h('a', {
+            href: '#',
+            class: 'btn-motion inline-flex items-center gap-2 text-xs font-semibold text-slate-400 hover:text-sky-400 mb-4 py-1.5',
+            onclick: function (ev) {
+              ev.preventDefault();
+              navigateWithSkeleton(function () { location.hash = '#'; });
+            }
+          }, svgIcon(ICONS.back, 'w-4 h-4'), t('backAll'))
+        );
+
+        var headerCard = h('div', { class: 'gsap-hero p-5 sm:p-6 rounded-2xl bg-[#12151c] border border-white/[0.08] shadow-xl' },
+          h('div', { class: 'flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5' },
+            h('img', {
+              src: iconOf(a),
+              alt: a.name,
+              class: 'w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover bg-[#171c26] border border-white/10 shrink-0 shadow-lg'
+            }),
+            h('div', { class: 'min-w-0 flex-1' },
+              h('div', { class: 'flex items-center gap-2.5 flex-wrap' },
+                h('h1', { class: 'font-display font-extrabold text-2xl sm:text-3xl text-white tracking-tight', text: a.name }),
+                statusBadge(a.status)
+              ),
+              h('p', { class: 'text-xs sm:text-sm text-slate-400 mt-1', text: (a.dev || 'DZYX Dev') + (a.pkg ? ' • ' + a.pkg : '') }),
+              a.tag ? h('p', { class: 'text-sm text-slate-300 mt-2.5 leading-relaxed', text: a.tag }) : null,
+              buildRatingBox(a),
+              h('div', { class: 'flex items-center gap-2 flex-wrap mt-3.5' },
+                a.version ? h('span', { class: 'px-2.5 py-1 rounded-md bg-[#1a1f2b] border border-white/10 font-mono text-xs font-semibold text-sky-400', text: 'v' + a.version }) : null,
+                a.size ? h('span', { class: 'px-2.5 py-1 rounded-md bg-[#1a1f2b] border border-white/10 text-xs text-slate-300', text: a.size }) : null,
+                a.min ? h('span', { class: 'px-2.5 py-1 rounded-md bg-[#1a1f2b] border border-white/10 text-xs text-slate-300', text: a.min }) : null,
+                a.date ? h('span', { class: 'px-2.5 py-1 rounded-md bg-[#1a1f2b] border border-white/10 text-xs text-slate-400', text: fmtDate(a.date) }) : null
+              )
+            )
+          )
+        );
+
+        var dlWrap = h('div', { class: 'mt-5 pt-5 border-t border-white/[0.07]' });
+        var dlRow = h('div', { class: 'flex items-center gap-2.5 flex-wrap' });
+        (a.links || []).forEach(function (l, i) {
+          var u = safeUrl(l.url);
+          if (!u) return;
+          dlRow.appendChild(
+            h('a', {
+              href: u,
+              target: '_blank',
+              rel: 'noopener noreferrer',
+              class: 'btn-motion ' + (i === 0 ? 'btn-glow-blue bg-blue-600 hover:bg-blue-500 text-white' : 'btn-glow-subtle bg-[#1a1f2b] hover:bg-[#222838] text-slate-200 border border-white/10') +
+                ' h-11 px-5 rounded-xl font-bold text-sm inline-flex items-center gap-2'
+            }, svgIcon(ICONS.download, 'w-4 h-4'), l.label || 'Unduh APK')
+          );
+        });
+
+        if (isOwner) {
+          dlRow.appendChild(
+            h('button', {
+              type: 'button',
+              id: 'kxEdit',
+              class: 'btn-motion btn-glow-subtle h-11 px-4 rounded-xl bg-[#1a1f2b] border border-white/10 text-slate-200 hover:text-white text-sm font-semibold',
+              text: t('editWork'),
+              onclick: function () { startEdit(a.id); }
+            })
+          );
+        }
+
+        if (dlRow.childNodes.length > 0) {
+          dlWrap.appendChild(dlRow);
+        }
+        dlWrap.appendChild(
+          h('p', {
+            class: 'text-xs text-slate-500 mt-3',
+            text: (a.links && a.links.length) ? t('dlNote') : t('noLinks')
+          })
+        );
+        headerCard.appendChild(dlWrap);
+        wrap.appendChild(headerCard);
+
+        if (editing !== null && isOwner) {
+          wrap.appendChild(buildForm());
+        }
+
+        if (a.desc) {
+          wrap.appendChild(
+            h('section', { class: 'gsap-card mt-5 p-5 rounded-2xl bg-[#12151c] border border-white/[0.07]' },
+              h('h3', { class: 'text-xs font-bold uppercase tracking-widest text-blue-400 mb-3', text: t('about') }),
+              h('div', { class: 'text-sm text-slate-300 leading-relaxed whitespace-pre-line', text: a.desc })
+            )
+          );
+        }
+
+        if ((a.features || []).length) {
+          var featGrid = h('ul', { class: 'grid grid-cols-1 sm:grid-cols-2 gap-2.5' });
+          a.features.forEach(function (f) {
+            featGrid.appendChild(
+              h('li', { class: 'p-3.5 rounded-xl bg-[#161a23] border border-white/[0.06] text-xs sm:text-sm text-slate-200 flex items-start gap-2.5' },
+                h('span', { class: 'w-2 h-2 rounded-full bg-blue-500 mt-1.5 shrink-0' }),
+                h('span', { text: f })
+              )
+            );
+          });
+          wrap.appendChild(
+            h('section', { class: 'gsap-card mt-5 p-5 rounded-2xl bg-[#12151c] border border-white/[0.07]' },
+              h('h3', { class: 'text-xs font-bold uppercase tracking-widest text-blue-400 mb-3.5', text: t('features') }),
+              featGrid
+            )
+          );
+        }
+
+        if ((a.shots || []).length) {
+          var shRow = h('div', { class: 'shots-scroll flex gap-3.5 overflow-x-auto pb-2' });
+          a.shots.forEach(function (s, i) {
+            shRow.appendChild(
+              h('img', {
+                src: s,
+                alt: 'Screenshot ' + (i + 1),
+                class: 'h-80 sm:h-96 w-auto rounded-xl border border-white/10 shrink-0 bg-[#161a23]'
+              })
+            );
+          });
+          wrap.appendChild(
+            h('section', { class: 'gsap-card mt-5 p-5 rounded-2xl bg-[#12151c] border border-white/[0.07]' },
+              h('h3', { class: 'text-xs font-bold uppercase tracking-widest text-blue-400 mb-3.5', text: t('shots') }),
+              shRow
+            )
+          );
+        }
+
+        if ((a.log || []).length) {
+          var tl = h('ol', { class: 'relative border-l-2 border-blue-500/30 ml-2 space-y-4' });
+          a.log.forEach(function (x) {
+            tl.appendChild(
+              h('li', { class: 'pl-5 relative' },
+                h('span', { class: 'absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-blue-500 ring-4 ring-[#12151c]' }),
+                h('time', { class: 'block font-mono text-xs font-semibold text-sky-400', text: fmtDate(x.d) }),
+                h('div', { class: 'text-xs sm:text-sm text-slate-300 mt-0.5 whitespace-pre-line', text: x.n })
+              )
+            );
+          });
+          wrap.appendChild(
+            h('section', { class: 'gsap-card mt-5 p-5 rounded-2xl bg-[#12151c] border border-white/[0.07]' },
+              h('h3', { class: 'text-xs font-bold uppercase tracking-widest text-blue-400 mb-4', text: t('changelog') }),
+              tl
+            )
+          );
+        }
+
+        var infoRows = [
+          ['Package', a.pkg, true],
+          ['Versi', a.version, true],
+          ['Ukuran', a.size, false],
+          ['Android Min', a.min, false]
+        ].filter(function (r) { return !!r[1]; });
+
+        if (infoRows.length) {
+          var dlInfo = h('dl', { class: 'grid grid-cols-2 sm:grid-cols-4 gap-2.5' });
+          infoRows.forEach(function (r) {
+            dlInfo.appendChild(
+              h('div', { class: 'p-3.5 rounded-xl bg-[#161a23] border border-white/[0.06]' },
+                h('dt', { class: 'text-[11px] uppercase tracking-wider text-slate-500 font-semibold', text: r[0] }),
+                h('dd', { class: 'text-xs sm:text-sm font-bold text-slate-200 mt-1 truncate ' + (r[2] ? 'font-mono' : ''), text: r[1] })
+              )
+            );
+          });
+          wrap.appendChild(
+            h('section', { class: 'gsap-card mt-5 p-5 rounded-2xl bg-[#12151c] border border-white/[0.07]' },
+              h('h3', { class: 'text-xs font-bold uppercase tracking-widest text-blue-400 mb-3.5', text: t('techInfo') }),
+              dlInfo
+            )
+          );
+        }
+
+        return wrap;
+      }
+
+      // Bottom Mobile Navigation Bar (sesuai referensi gambar)
+      function buildBottomNav() {
+        var isDetail = /^#app-/.test(location.hash);
+        var items = [
+          {
+            id: 'apps',
+            label: 'Apps',
+            icon: ICONS.grid,
+            active: !isDetail && currentView === 'apps',
+            action: function () { switchView('apps'); }
+          },
+          {
+            id: 'search',
+            label: 'Search',
+            icon: ICONS.search,
+            active: !isDetail && currentView === 'search',
+            action: function () { switchView('search'); }
+          },
+          {
+            id: 'tools',
+            label: 'Tools',
+            icon: ICONS.dlCircle,
+            active: !isDetail && currentView === 'tools',
+            action: function () { switchView('tools'); }
+          },
+          {
+            id: 'user',
+            label: 'User',
+            icon: ICONS.user,
+            active: !isDetail && currentView === 'user',
+            action: function () { switchView('user'); }
+          }
+        ];
+
+        var bar = h('nav', {
+          'aria-label': 'Navigasi Bawah',
+          class: 'fixed bottom-0 inset-x-0 z-30 sm:hidden bg-[#0f1218]/95 backdrop-blur-xl border-t border-white/[0.08] px-3 py-1.5 flex items-center justify-around'
+        });
+
+        items.forEach(function (it) {
+          bar.appendChild(
+            h('button', {
+              type: 'button',
+              class: 'btn-motion px-4 py-1.5 rounded-xl flex flex-col items-center gap-0.5 transition ' +
+                (it.active ? 'bg-blue-600/15 text-blue-400 border-b-2 border-blue-500' : 'text-slate-400 hover:text-white'),
+              onclick: it.action
+            },
+              svgIcon(it.icon, 'w-5 h-5'),
+              it.active ? h('span', { class: 'text-[10px] font-bold tracking-wide', text: it.label }) : null
+            )
+          );
+        });
+
+        return bar;
+      }
+
+      // Editor Form (Owner Only)
+      function startEdit(id) {
+        if (!isOwner) return;
+        var base = id ? state.apps.filter(function (x) { return x.id === id; })[0] : null;
+        editing = base
+          ? JSON.parse(JSON.stringify(base))
+          : {
+              id: '', name: '', dev: 'DZYX Dev', rating: '', reviews: '0',
+              tag: '', pkg: '', version: '1.0', date: new Date().toISOString().slice(0, 10),
+              size: '', min: 'Android 7.0+', status: 'Rilis', desc: '',
+              features: [], log: [], links: [], shots: [], icon: ''
+            };
+        editing._new = !base;
+        render(true);
+        var f = document.getElementById('kxForm');
+        if (f) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function shrink(file, maxSide, q, type) {
+        return new Promise(function (res, rej) {
+          var fr = new FileReader();
+          fr.onerror = function () { rej(new Error('Gagal membaca gambar')); };
+          fr.onload = function () {
+            var im = new Image();
+            im.onerror = function () { rej(new Error('Format gambar tidak didukung')); };
+            im.onload = function () {
+              var s = Math.min(1, maxSide / Math.max(im.width, im.height));
+              var c = document.createElement('canvas');
+              c.width = Math.max(1, Math.round(im.width * s));
+              c.height = Math.max(1, Math.round(im.height * s));
+              c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+              res(c.toDataURL(type, q));
+            };
+            im.src = fr.result;
+          };
+          fr.readAsDataURL(file);
+        });
+      }
+
+      function buildForm() {
+        var e = editing;
+        var inputCls = 'w-full h-11 px-3.5 rounded-xl bg-[#0a0c10] border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition';
+        var areaCls = 'w-full min-h-[96px] p-3.5 rounded-xl bg-[#0a0c10] border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition';
+
+        function field(label, id, el, hint) {
+          return h('div', { class: 'flex flex-col gap-1.5' },
+            h('label', { for: id, class: 'text-xs font-semibold text-slate-300', text: label }),
+            el,
+            hint ? h('small', { class: 'text-[11px] text-slate-500', text: hint }) : null
+          );
+        }
+
+        var thumbs = h('div', { class: 'flex gap-2.5 flex-wrap', id: 'kxThumbs' });
+        function paintThumbs() {
+          thumbs.textContent = '';
+          e.shots.forEach(function (s, i) {
+            thumbs.appendChild(
+              h('figure', { class: 'relative m-0' },
+                h('img', { src: s, alt: 'Shot ' + (i + 1), class: 'h-24 rounded-lg border border-white/10' }),
+                h('button', {
+                  type: 'button',
+                  class: 'absolute top-1 right-1 w-6 h-6 rounded-full bg-black/80 text-white text-xs font-bold flex items-center justify-center',
+                  text: '×',
+                  onclick: function () { e.shots.splice(i, 1); paintThumbs(); }
+                })
+              )
+            );
+          });
+        }
+        paintThumbs();
+
+        var icImg = h('img', { id: 'kxIconPrev', src: e.icon || LOGO_SVG, alt: 'Ikon', class: 'w-14 h-14 rounded-xl object-cover bg-[#161a23] border border-white/10' });
+        var shotIn = h('input', { id: 'kxShotIn', type: 'file', accept: 'image/*', multiple: true, class: 'text-xs text-slate-400' });
+        shotIn.addEventListener('change', function () {
+          var files = Array.prototype.slice.call(shotIn.files || []).slice(0, 8 - e.shots.length);
+          Promise.all(files.map(function (f) { return shrink(f, 900, 0.72, 'image/jpeg'); }))
+            .then(function (arr) { e.shots = e.shots.concat(arr).slice(0, 8); paintThumbs(); })
+            .catch(function (er) { toast(er.message, true); });
+          shotIn.value = '';
+        });
+
+        var icIn = h('input', { id: 'kxIconIn', type: 'file', accept: 'image/*', class: 'text-xs text-slate-400' });
+        icIn.addEventListener('change', function () {
+          var f = icIn.files && icIn.files[0];
+          if (!f) return;
+          shrink(f, 160, 0.9, 'image/png')
+            .then(function (d) { e.icon = d; icImg.src = d; })
+            .catch(function (er) { toast(er.message, true); });
+          icIn.value = '';
+        });
+
+        var st = h('select', { id: 'kxStatus', class: inputCls });
+        ['Rilis', 'Beta', 'Pengembangan'].forEach(function (s) {
+          var o = h('option', { value: s, text: s });
+          if (s === e.status) o.selected = true;
+          st.appendChild(o);
+        });
+
+        if (!Array.isArray(e.cats)) e.cats = catList(e);
+        var catSummary = h('div', { class: 'text-sm font-mono text-blue-400 min-h-[20px]' });
+        var catRow = h('div', { class: 'flex flex-wrap gap-2' });
+        function paintCats() {
+          catRow.textContent = '';
+          CATS.forEach(function (c) {
+            var on = e.cats.indexOf(c.id) !== -1;
+            catRow.appendChild(
+              h('button', {
+                type: 'button',
+                class: 'btn-motion px-3.5 py-2 rounded-xl text-xs font-bold border transition ' +
+                  (on ? 'bg-blue-600 border-blue-500 text-white shadow-md shadow-blue-600/25' : 'bg-[#0a0c10] border-white/10 text-slate-300 hover:text-white'),
+                text: '+' + c.label,
+                onclick: function () {
+                  var i = e.cats.indexOf(c.id);
+                  if (i === -1) e.cats.push(c.id); else e.cats.splice(i, 1);
+                  paintCats();
+                }
+              })
+            );
+          });
+          catSummary.textContent = e.cats.length
+            ? e.cats.map(function (id) { return '+' + catLabel(id); }).join('')
+            : 'Belum ada kategori dipilih';
+        }
+        paintCats();
+        var catBox = h('div', { id: 'kxCats', class: 'space-y-2.5' }, catRow, catSummary);
+
+        var logTxt = (e.log || []).map(function (x) { return x.d + ' | ' + x.n.replace(/\n/g, ' / '); }).join('\n');
+        var linkTxt = (e.links || []).map(function (x) { return x.label + ' | ' + x.url; }).join('\n');
+
+        var f = h('form', {
+          id: 'kxForm',
+          novalidate: true,
+          class: 'my-5 p-5 sm:p-6 rounded-2xl bg-[#12151c] border-2 border-blue-500/60 shadow-2xl space-y-4'
+        },
+          h('h2', { class: 'font-display font-bold text-lg text-white', text: e._new ? 'Tambah Karya Baru' : 'Ubah ' + e.name }),
+          h('div', { class: 'grid grid-cols-1 sm:grid-cols-2 gap-3.5' },
+            field('Nama aplikasi', 'kxName', h('input', { id: 'kxName', type: 'text', value: e.name || '', placeholder: 'DZYX Asisten', class: inputCls })),
+            field('Tagline singkat', 'kxTag', h('input', { id: 'kxTag', type: 'text', value: e.tag || '', placeholder: 'Deskripsi singkat 1 kalimat', class: inputCls }))
+          ),
+          h('div', { class: 'grid grid-cols-1 sm:grid-cols-3 gap-3.5' },
+            field('Package', 'kxPkg', h('input', { id: 'kxPkg', type: 'text', value: e.pkg || '', placeholder: 'id.dzyx.nama', class: inputCls })),
+            field('Versi', 'kxVer', h('input', { id: 'kxVer', type: 'text', value: e.version || '', placeholder: '1.0', class: inputCls })),
+            field('Tanggal rilis', 'kxDate', h('input', { id: 'kxDate', type: 'date', value: e.date || '', class: inputCls }))
+          ),
+          h('div', { class: 'grid grid-cols-1 sm:grid-cols-3 gap-3.5' },
+            field('Ukuran', 'kxSize', h('input', { id: 'kxSize', type: 'text', value: e.size || '', placeholder: '16 MB', class: inputCls })),
+            field('Android minimum', 'kxMin', h('input', { id: 'kxMin', type: 'text', value: e.min || '', placeholder: 'Android 7.0+', class: inputCls })),
+            field('Status', 'kxStatus', st)
+          ),
+          field('Kategori (ketuk untuk pilih, bisa lebih dari satu)', 'kxCats', catBox),
+          field('Deskripsi lengkap', 'kxDesc', (function () { var tx = h('textarea', { id: 'kxDesc', placeholder: 'Jelaskan fungsi aplikasi...', class: areaCls }); tx.value = e.desc || ''; return tx; })()),
+          field('Fitur (satu per baris)', 'kxFeat', (function () { var tx = h('textarea', { id: 'kxFeat', placeholder: 'Fitur 1\nFitur 2', class: areaCls }); tx.value = (e.features || []).join('\n'); return tx; })()),
+          field('Riwayat versi (tanggal | catatan)', 'kxLog', (function () { var tx = h('textarea', { id: 'kxLog', placeholder: '2026-12-04 | Pembaruan fitur', class: areaCls }); tx.value = logTxt; return tx; })()),
+          field('Tautan unduhan (label | https://...)', 'kxLinks', (function () { var tx = h('textarea', { id: 'kxLinks', placeholder: 'Unduh APK | https://...', class: areaCls }); tx.value = linkTxt; return tx; })()),
+          h('div', { class: 'grid grid-cols-1 sm:grid-cols-2 gap-3.5' },
+            field('Ikon aplikasi', 'kxIconIn', h('div', { class: 'flex items-center gap-3' }, icImg, icIn)),
+            field('Tangkapan layar (maks 8)', 'kxShotIn', shotIn)
+          ),
+          thumbs,
+          h('div', { class: 'flex items-center gap-2.5 flex-wrap pt-2' },
+            h('button', {
+              type: 'submit',
+              id: 'kxSave',
+              class: 'btn-motion btn-glow-blue h-11 px-5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm',
+              text: busy ? 'Menyimpan...' : 'Simpan & Terbitkan'
+            }),
+            h('button', {
+              type: 'button',
+              id: 'kxCancel',
+              class: 'btn-motion h-11 px-4 rounded-xl bg-[#1a1f2b] border border-white/10 text-slate-300 font-semibold text-sm',
+              text: 'Batal',
+              onclick: function () { editing = null; render(true); }
+            }),
+            e._new ? null : h('button', {
+              type: 'button',
+              id: 'kxDel',
+              class: 'btn-motion h-11 px-4 rounded-xl bg-red-950/60 border border-red-500/30 text-red-300 font-semibold text-sm ml-auto',
+              text: 'Hapus Karya',
+              onclick: function () { removeApp(e.id); }
+            })
+          )
+        );
+
+        f.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          saveForm();
+        });
+        return f;
+      }
+
+      function val(id) {
+        var x = document.getElementById(id);
+        return x ? x.value.trim() : '';
+      }
+
+      function persistLocal() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) { /* abaikan */ }
+      }
+
+      function saveForm() {
+        var e = editing;
+        if (!e || busy) return;
+        var name = val('kxName');
+        if (!name) { toast('Isi nama aplikasi dulu', true); return; }
+        e.name = name;
+        e.tag = val('kxTag');
+        e.pkg = val('kxPkg');
+        e.version = val('kxVer');
+        e.date = val('kxDate');
+        e.size = val('kxSize');
+        e.min = val('kxMin');
+        e.status = val('kxStatus') || 'Rilis';
+        e.category = (e.cats || []).join('+');
+        delete e.cats;
+        e.desc = val('kxDesc');
+        e.features = val('kxFeat').split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+        e.log = val('kxLog').split('\n').map(function (s) {
+          var p = s.split('|');
+          var d = (p.shift() || '').trim();
+          var n = p.join('|').trim();
+          return n ? { d: d, n: n } : null;
+        }).filter(Boolean);
+
+        var bad = 0;
+        e.links = val('kxLinks').split('\n').map(function (s) {
+          s = s.trim();
+          if (!s) return null;
+          // Format utama: Label | URL. Jika tanpa tanda |, anggap seluruh baris sebagai URL.
+          var separator = s.indexOf('|');
+          var l = separator >= 0 ? s.slice(0, separator).trim() : 'Unduh';
+          var rawUrl = separator >= 0 ? s.slice(separator + 1).trim() : s;
+          var u = safeUrl(rawUrl);
+          if (!u) bad++;
+          return u ? { label: l || 'Unduh', url: u } : null;
+        }).filter(Boolean);
+
+        if (bad) toast(bad + ' tautan tidak valid dan dilewati. Periksa kembali URL.', true);
+
+        var isNew = e._new;
+        delete e._new;
+        if (isNew) {
+          var base = slug(e.name), id = base, n = 2;
+          while (state.apps.some(function (x) { return x.id === id; })) id = base + '-' + (n++);
+          e.id = id;
+          state.apps.unshift(e);
+        } else {
+          state.apps = state.apps.map(function (x) { return x.id === e.id ? e : x; });
+        }
+
+        persistLocal();
+        editing = null;
+        var go = '#app-' + e.id;
+        if (publisher) {
+          publish(go);
+        } else {
+          toast('Karya berhasil disimpan');
+          location.hash = go;
+          render();
+        }
+      }
+
+      function removeApp(id) {
+        var btn = document.getElementById('kxDel');
+        if (btn && btn.getAttribute('data-sure') !== '1') {
+          btn.setAttribute('data-sure', '1');
+          btn.textContent = 'Klik sekali lagi untuk hapus';
+          return;
+        }
+        state.apps = state.apps.filter(function (x) { return x.id !== id; });
+        persistLocal();
+        editing = null;
+        if (publisher) {
+          publish('#');
+        } else {
+          toast('Karya dihapus');
+          location.hash = '#';
+          render();
+        }
+      }
+
+      function buildDoc() {
+        var css = document.getElementById('app-style').textContent;
+        var js = document.getElementById('app-script').textContent;
+        var json = JSON.stringify(state).replace(/</g, '\\u003c');
+        var headClone = document.head.cloneNode(true);
+        var oldStyle = headClone.querySelector('#app-style');
+        if (oldStyle) oldStyle.textContent = css;
+        return '<!doctype html><html lang="id" class="dark"><head>' + headClone.innerHTML +
+          '</head><body class="antialiased selection:bg-blue-600 selection:text-white pb-24 sm:pb-16">' +
+          '<div id="app"></div>\n<script type="application/json" id="data">' + json + '<\/script>\n' +
+          '<script id="app-script">' + js + '<\/script></body></html>';
+      }
+
+      function publish(go) {
+        if (!publisher) return;
+        var doc = buildDoc();
+        if (!doc) return;
+        busy = true;
+        render(true);
+        try { location.hash = go; } catch (e) { /* abaikan */ }
+        publisher.publish(doc).then(function () {
+          busy = false;
+          toast('Tersimpan & diterbitkan');
+          render();
+        }).catch(function () {
+          busy = false;
+          toast('Tersimpan di browser lokal');
+          render();
+        });
+      }
+
+      // Main Render Function + GSAP Animations
+      function render(skipGsap) {
+        if (!appEl) {
+          appEl = document.getElementById('app');
+          if (!appEl) {
+            appEl = document.createElement('div');
+            appEl.id = 'app';
+            document.body.insertBefore(appEl, document.body.firstChild);
+          }
+        }
+
+        var m = /^#app-([A-Za-z0-9-]+)$/.exec(location.hash);
+        var currentApp = m && state.apps.filter(function (x) { return x.id === m[1]; })[0];
+
+        var mainContent;
+        if (currentApp) {
+          mainContent = buildDetail(currentApp);
+        } else if (currentView === 'landing') {
+          mainContent = buildLandingPage();
+        } else if (currentView === 'request') {
+          mainContent = buildRequestPage();
+        } else if (currentView === 'search') {
+          mainContent = buildSearchPage();
+        } else if (currentView === 'tools') {
+          mainContent = buildToolsPage();
+        } else if (currentView === 'user') {
+          mainContent = buildUserPage();
+        } else {
+          mainContent = buildHome();
+        }
+
+        appEl.textContent = '';
+        appEl.appendChild(buildNavbar());
+        appEl.appendChild(mainContent);
+        appEl.appendChild(buildBottomNav());
+
+        var drawer = buildSidebarDrawer();
+        if (drawer) appEl.appendChild(drawer);
+
+        var modal = buildLoginModal();
+        if (modal) appEl.appendChild(modal);
+
+        if (!skipGsap && window.gsap) {
+          gsap.fromTo('.gsap-hero',
+            { y: 14, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.42, stagger: 0.06, ease: 'power3.out' }
+          );
+          gsap.fromTo('.gsap-card',
+            { y: 18, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.45, stagger: 0.07, ease: 'power3.out', delay: 0.05 }
+          );
+        }
+      }
+
+      window.addEventListener('hashchange', function () {
+        editing = null;
+        render();
+        window.scrollTo(0, 0);
+      });
+
+      // Initial Boot with Skeleton Shimmer
+      navigateWithSkeleton(function () {
+        render();
+      });
+
+      // Artifact Publisher Integration
+      if (window.claude && window.claude.use) {
+        Promise.all([
+          window.claude.use('user').catch(function () { return null; }),
+          window.claude.use('artifact').catch(function () { return null; })
+        ]).then(function (r) {
+          publisher = r[1];
+          var u = r[0];
+          if (u && publisher) {
+            u.canEdit().then(function (ok) {
+              if (ok) {
+                isOwner = true;
+                render(true);
+              }
+            }).catch(function () { /* abaikan */ });
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
