@@ -314,7 +314,7 @@
         h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);
         return 4294967296 * (2097151 & h2) + (h1 >>> 0);
       }
-      // Jalur rahasia: ketuk logo/nama di header 7x dalam 4 detik
+      // Jalur rahasia: ketuk tulisan Menu 10x dalam 2 detik
       var secretTaps = 0, secretTimer = null;
       var pinFails = 0, pinLockUntil = 0;
 
@@ -1059,14 +1059,6 @@
                 class: 'flex items-center gap-2 min-w-0 group',
                 onclick: function (ev) {
                   ev.preventDefault();
-                  secretTaps++;
-                  if (secretTimer) clearTimeout(secretTimer);
-                  secretTimer = setTimeout(function () { secretTaps = 0; }, 4000);
-                  if (secretTaps >= 7) {
-                    secretTaps = 0;
-                    if (!isOwner) { loginModalOpen = true; render(true); }
-                    return;
-                  }
                   if (currentView !== 'apps' || /^#app-/.test(location.hash)) switchView('apps');
                 }
               },
@@ -1150,7 +1142,22 @@
             h('div', { class: 'p-4 space-y-4' },
               // Drawer Header
               h('div', { class: 'flex items-center justify-between pb-2 border-b border-white/[0.07]' },
-                h('span', { class: 'font-display font-extrabold text-base text-white', text: 'Menu' }),
+                h('span', {
+                  class: 'font-display font-extrabold text-base text-white select-none cursor-default',
+                  text: 'Menu',
+                  onclick: function () {
+                    if (isOwner) return;
+                    secretTaps++;
+                    if (secretTimer) clearTimeout(secretTimer);
+                    secretTimer = setTimeout(function () { secretTaps = 0; }, 2000);
+                    if (secretTaps >= 10) {
+                      secretTaps = 0;
+                      clearTimeout(secretTimer);
+                      loginModalOpen = true;
+                      render(true);
+                    }
+                  }
+                }),
                 h('button', {
                   type: 'button',
                   'aria-label': 'Tutup Menu',
