@@ -626,6 +626,23 @@
         });
       }
 
+      // Asal karya: buatan sendiri (By DZYX) atau APK developer lain (By Another Dev)
+      function devName(a) {
+        return a.dev || (a.origin === 'other' ? 'Another Dev' : 'DZYX Dev');
+      }
+      function originBadge(a) {
+        if (a && a.origin === 'other') {
+          return h('span', {
+            class: 'px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-violet-500/15 text-violet-300 border border-violet-500/35 shrink-0 whitespace-nowrap',
+            text: 'By Another Dev'
+          });
+        }
+        return h('span', {
+          class: 'px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-sky-500/15 text-sky-300 border border-sky-500/35 shrink-0 whitespace-nowrap',
+          text: 'By DZYX'
+        });
+      }
+
       // Kategori katalog (bisa lebih dari satu, ditulis dengan tanda +, mis. +Games+Tools)
       var CATS = [
         { id: 'GAMES', label: 'Games', title: 'Games', desc: 'Dibuka kuncinya, dioptimalkan, tanpa batas.' },
@@ -1646,7 +1663,10 @@
                 }),
                 statusBadge(a.status)
               ),
-              h('div', { class: 'text-xs text-slate-400 mt-0.5 truncate', text: a.dev || 'DZYX Dev' }),
+              h('div', { class: 'flex items-center gap-2 mt-1 min-w-0' },
+                originBadge(a),
+                h('span', { class: 'text-xs text-slate-400 truncate', text: devName(a) })
+              ),
               (function () {
                 var ri = ratingInfo(a);
                 return h('div', { class: 'flex items-center gap-1.5 mt-1.5 text-xs' },
@@ -2519,9 +2539,10 @@
             h('div', { class: 'min-w-0 flex-1' },
               h('div', { class: 'flex items-center gap-2.5 flex-wrap' },
                 h('h1', { class: 'font-display font-extrabold text-2xl sm:text-3xl text-white tracking-tight', text: a.name }),
-                statusBadge(a.status)
+                statusBadge(a.status),
+                originBadge(a)
               ),
-              h('p', { class: 'text-xs sm:text-sm text-slate-400 mt-1', text: (a.dev || 'DZYX Dev') + (a.pkg ? ' • ' + a.pkg : '') }),
+              h('p', { class: 'text-xs sm:text-sm text-slate-400 mt-1', text: devName(a) + (a.pkg ? ' • ' + a.pkg : '') }),
               a.tag ? h('p', { class: 'text-sm text-slate-300 mt-2.5 leading-relaxed', text: a.tag }) : null,
               buildRatingBox(a),
               h('div', { class: 'flex items-center gap-2 flex-wrap mt-3.5' },
@@ -2734,7 +2755,7 @@
         editing = base
           ? JSON.parse(JSON.stringify(base))
           : {
-              id: '', name: '', dev: 'DZYX Dev', rating: '', reviews: '0',
+              id: '', name: '', dev: 'DZYX Dev', origin: 'dzyx', rating: '', reviews: '0',
               tag: '', pkg: '', version: '1.0', date: new Date().toISOString().slice(0, 10),
               size: '', min: 'Android 7.0+', status: 'Rilis', desc: '',
               features: [], log: [], links: [], shots: [], icon: ''
@@ -2825,6 +2846,18 @@
           st.appendChild(o);
         });
 
+        var originSel = h('select', { id: 'kxOrigin', class: inputCls });
+        [['dzyx', 'By DZYX'], ['other', 'By Another Dev']].forEach(function (p) {
+          var o = h('option', { value: p[0], text: p[1] });
+          if (p[0] === (e.origin === 'other' ? 'other' : 'dzyx')) o.selected = true;
+          originSel.appendChild(o);
+        });
+        var devIn = h('input', { id: 'kxDev', type: 'text', value: e.origin === 'other' && e.dev ? e.dev : '', placeholder: 'Nama developer asli (opsional)', class: inputCls });
+        var devField = field('Developer asli', 'kxDev', devIn);
+        function syncOrigin() { devField.style.display = originSel.value === 'other' ? '' : 'none'; }
+        originSel.addEventListener('change', syncOrigin);
+        syncOrigin();
+
         if (!Array.isArray(e.cats)) e.cats = catList(e);
         var catSummary = h('div', { class: 'text-sm font-mono text-blue-400 min-h-[20px]' });
         var catRow = h('div', { class: 'flex flex-wrap gap-2' });
@@ -2865,6 +2898,10 @@
           h('div', { class: 'grid grid-cols-1 sm:grid-cols-2 gap-3.5' },
             field('Nama aplikasi', 'kxName', h('input', { id: 'kxName', type: 'text', value: e.name || '', placeholder: 'DZYX Asisten', class: inputCls })),
             field('Tagline singkat', 'kxTag', h('input', { id: 'kxTag', type: 'text', value: e.tag || '', placeholder: 'Deskripsi singkat 1 kalimat', class: inputCls }))
+          ),
+          h('div', { class: 'grid grid-cols-1 sm:grid-cols-2 gap-3.5' },
+            field('Karya', 'kxOrigin', originSel),
+            devField
           ),
           h('div', { class: 'grid grid-cols-1 sm:grid-cols-3 gap-3.5' },
             field('Package', 'kxPkg', h('input', { id: 'kxPkg', type: 'text', value: e.pkg || '', placeholder: 'id.dzyx.nama', class: inputCls })),
@@ -2935,6 +2972,8 @@
         if (!name) { toast('Isi nama aplikasi dulu', true); return; }
         e.name = name;
         e.tag = val('kxTag');
+        e.origin = val('kxOrigin') === 'other' ? 'other' : 'dzyx';
+        e.dev = e.origin === 'other' ? (val('kxDev') || 'Another Dev') : 'DZYX Dev';
         e.pkg = val('kxPkg');
         e.version = val('kxVer');
         e.date = val('kxDate');
