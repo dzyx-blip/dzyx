@@ -12,10 +12,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- GSAP & Lenis Smooth Scroll CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-  <!-- Motion (animasi tombol dan ikon kartu) -->
-  <script src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js"></script>
 
   <script>
     tailwind.config = {
@@ -247,40 +244,6 @@
     .acc-inner {
       overflow: hidden;
     }
-
-    /* ===== Parallax latar, hover kartu, tombol, skeleton ikon ===== */
-    .bgfx { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
-    .bgfx i { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.32; will-change: transform; }
-    .bgfx .b1 { width: 420px; height: 420px; left: -150px; top: 6%; background: #1d4ed8; }
-    .bgfx .b2 { width: 360px; height: 360px; right: -130px; top: 42%; background: #0ea5e9; opacity: 0.22; }
-    .bgfx .b3 { width: 320px; height: 320px; left: 30%; top: 80%; background: #4f46e5; opacity: 0.25; }
-    #app { position: relative; z-index: 1; }
-    [data-par] { will-change: transform; }
-
-    /* sorotan cahaya mengikuti kursor pada kartu */
-    .app-card { --mx: 50%; --my: 0%; }
-    .app-card::after {
-      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
-      background: radial-gradient(240px circle at var(--mx) var(--my), rgba(56, 189, 248, 0.16), transparent 65%);
-      transition: opacity 0.3s ease;
-    }
-    .app-card:hover::after { opacity: 1; }
-    .app-card img { will-change: transform; }
-
-    /* tombol: kilau menyapu saat disentuh */
-    .btn-motion::before {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.22) 50%, transparent 70%);
-      transform: translateX(-130%);
-    }
-    .btn-motion:hover::before { transform: translateX(130%); transition: transform 0.7s ease; }
-    .btn-motion:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .bgfx i, [data-par], .app-card img { transform: none !important; }
-      .skeleton-box::after { animation: none; }
-      .btn-motion::before { display: none; }
-    }
   </style>
 </head>
 <body class="antialiased selection:bg-blue-600 selection:text-white pb-24 sm:pb-16">
@@ -336,7 +299,7 @@
       var LANG_KEY = 'kxyz_apps_lang_v1';
       var ADMIN_KEY = 'kxyz_admin_session_v1';
       // PIN pemilik disimpan sebagai hash (bukan teks biasa)
-      var PIN_HASH = 5634229415608988;
+      var PIN_HASH = 2058214769610378;
       function pinHash(str) {
         var h1 = 0xdeadbeef, h2 = 0x41c6ce57, ch;
         str = 'dzyx|' + str;
@@ -356,7 +319,16 @@
       var pinFails = 0, pinLockUntil = 0;
 
       // Default Brand Logo (SVG Data URI)
-      var LOGO_SVG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAMAAABlApw1AAAASFBMVEU8/xM6+xI4+hE3+xA3+RA1+g819BApwwwWbgYHKgIBDgABCgABCAAABQAABAAAAwABAgAAAgABAQAAAQABAAEBAAAAAAEAAADycdO8AAAScUlEQVR42t1diXajuhIUYIPZQbod/v9PX1ULO068sUh25nHmzp3ECahavVS3WsJMesnlr+tLrr518+HaS55/Js9+9Ncwrj83ux788hckJMy7l1l8Z9k1DXJ1l8047v22iSEaef4Lu7VxE4Bol7yYs+UAZJN4JLaIlwGQtwg1IoAVz5bXH7xTHC8ASEhByztmII7IJJ42msWhctH95FUkjTkD7zS9cNNhVo57ZTyWwD8ofy+QSUAjltBPlGh4ZHsgk89MgbwAsPIOsnNMslsQstsLyR+xh8+z0Z3SMJEGs4ODyGcArKRy8v+T0EQFIPH0XAI9z7zL3Jan6YufIftU6OPcTx7MgEQBIHEEJLGMeDcLlX/eC8l6KhF/IBLTjYrsqLVFN375iArxqW7cWVT9qA1g2FU1WZGNVWr5NAA7TFU59fa/QCq2qzq9/FGXqqy4fioJwAYp28mbZ0AmhxkoT1M32EU6tC3ZNhETdmc7AmitlSg1bYlb2BKx7gzgzXQ6EBKxtp1OxdQO7iaJD0ekghrxr2/YcQZgJR6VMoHU5d697dgogN59LCPbtc4k4wAAed/149VPPONGW6raKwpbsj6OEUA9dvbXmt2r9TvZNAMSmq9Y2wPAsZraUWKW1yMSCQAojiUA/CwmbpP8AxUw0XIAAZNovjwA+1rdt3qmiDPgXNc4Amh+uqHtlV15rxdyQ9d2xfE0NaMTmXYo0DPzNPESWRnbtlIAmIEgtY57ZdeYRjy2fZVnp6lmILhrhRI6kEnIe7uhHQGgmJpuXDYFW8qN0WYATmhoXZmbom+QEUTjjCZe3dCBywFAXrXwoyLrEwEJDUDW2bPtAeCY5eW4ls5JdDL3slROX082XWZHHwjkqS/cQbfNTjE/S4nBpgng5AE8KrDvVF0Tz4Y9gNyoH4URLGkYEYlEJWTt8MWJktEMftTVHRL8Z+WteKuU2+4M6bupapmQGQComq7qnJ09UTDaLssWujcEIJQjrKtOY+sBwI+ivuUQDGyATPUd/UKWBaETbJcAjnBDY8vqSr+wwLXOwk34XECcHfu2QB6gAGjF1ViUDtHgxpD3d6dF8ELWDb4a0dYAcMiPhav4NSiRDV9qN6G9JwNY3zU5NEgBQIWKqnKlYTgYbBCpS0wA8EB0n6acARyOx7xsmybPqwZmIB+cgQUPZu6L8fclhtufZ+CgRnDKTl81lCh0odQEju5MJOupMFD5dgaAnMZVLWhdOdX0pWEphQm8nA0DwLAzanzXVlShwxGhrKpbgKoanxr8uqn7Q0bsUAtqKyQB5XgGACvOSv0npqVuu5tSr/wdL0QH1NZjgaGOTdtdjJhGUJfpEflx1d6bg9Xt5b8BbOtZv1FbGb3Uc1LoDs6UNpClh6yoq6opjnmiCJx9EMdE1u9lMAHrQZQ/x58mTCO7sVMjzqhEZaPqBNUCgt4FDGgmSEuGjscOlH+ZJzmVvZvRHLJZhxqaBmNC1V0n+fI3IrFlAobxj2WeHbMMJtwPBFAQwAE61ECH6FORIk91gyzfSogWUtnHRuW6BNG3DeVvYKtFC3c5DG2tALLM61AFcGnutajz1NTt59QmSI+lpfjryp0w/iT1tIcAHACkaQYdohkjPsAiMtCkmqzCupeEX1aukYlsWD8UmcXf9CeTHLKUAQs6Moxt5QEcjoc0L+uq4xRgDlJ61Ra2zFrFE6cpr6uGsqNrUb6T957iH8vCJGmSHTSLd87ONgAAkDpDQNXSpn1ohlFj7Qypz38rGjvkDjazQ3m0nYbSp/ipPockw/iLum7RH4GcHr6fAKBDB9IJtYLjITngZ5DfqB5BkUT27Dsy23LTuQnIjdB9SB/1kyLD+BOOtnQk/rCKpoZP5QykKdzPqVcryGEkSQ6yVE3NDMHa640hsrOwtXD5iG5/Fj5zdlpvmjHoUoG6AWWJOQzwSjUaN01dgdLhWwkwwZbrCXPVgWKToopb1dBykalZu4gqvkjoQNtU9eu+5fAh6SQB9c9PDgo0cvz19wTgswOtADLXn+V3TVZgFnrOAifMfpe+XiXMP75v1m6gwFMsFJ+Gy+CE8klxwJCS9JhCMZDK11QLuKBGTZjy5wXzOLmG/I5wiQGWYIpTOUGTgJiKtGkVxyzqM7yOWJC9jh6aP3blCbqf0XipPfkJJSzQzdFHtRNoEMYPz5om+AwrTh2CNRUOigQQeWLw7bKapo5+V+yGDZFiVrTLu/PgvewnCB/ChO5k1BOMxTvHYRyGjuM/gsZx9JB1QpvtcXUw7Q6NaPqremU6Dbj7uSNBfmrLC2JqnuS3V5YBh4NqG0ff/Rg9vTp9f2pSaE+j43cjWZ07MZNRbVfNwrgBzfnJq6E4AIFbcBZQOzoBIDukrgPMZdeaPNu9Zl4VGdRirbdZVRwIsJ8FiAiVwfdg+ElRwuuoPQ7K6shKOQF+appeoVm/fo9EAbdpQYT6qgQMAMEFXXIjxYQ/Z4boh+5WVObk6q+z1lDwqjfMSiY//VR8uELwNBAFDr/DEJWioSznx5+Rxh2As1D+2cFOVR7OKyGmAZENkHUFc/pqkTejsaXvR1j0CCSEwimxcnGadzOyR4tJ4vx1GXzdTlPLaT+q7KEfKZkNTBfSH/Fx530J84Bex8+ChPnWLO8nQfx6lcWvq8bPNA1KGTR1AgGU0TGgYAKc14TFK/XkZyp5L6y6biCmRnXWeBeYqfSPmbqRvlduRhEzq4f+g1VTf440bKdT4zQLQxfagB9o+h+P+zp3JnD0eBquxmMBEM4GxOJuqas8BoCnWW9uuDjF1Xnw2ezWM8/y6UHGhtLvepWwVQrn5e+1x0/NHKbcOW043VwlLyrVeB4FJ0SB0Po10i02YrhBCkNv1cDMClUbaDS4TqKDp3qTt8FxcvYZe31ag7IW9Yf1OIQp16r4LVsY+fw5bcAPZHpDXGb+D1eOS83ZA6qqszwBmpNh13buqty9v07znGJPEoYsnQCdiLw4qSmyqwwDhPy7BqyfFd3MhwWfe4l3Jqz6Vm2FutfhkOf4j//LD4c5Xifm+yIcj6Usq4dli/sA+lqdG4Z+NL+uhFHJszPOxfGIMFSOtbIHS37HslZhSD7pe9QynF+hZNGU4v9C2pCpDakcZpVMvTvm7VONHN9I4AoUCaeke0mnAbEt72goZ3aOOh6If/BRvTxaIjwhw9p8A75J33PCYDH8QWOT+Kytozti2sAJZITg+GcAqR/8+f7fqvTTTqqbOqRZ3EcMR10qtuKsVl5aKmxqkdUeM5S1lFRcXP856WcIZ9ameTFs5PvifEKdKO78rDX1+LWM2N0BgJ5teOJWfZpeZ8d27hjQ+FkUmYKguaLghjoEPDfXVdX3tL7w4K76JqA+kxf/gVHkCgDCHUUPg8LI9Ve6+cFnP6TRofeVbXm9oxsew6nDHgfPv7oZ0BlNQ832hExdU4JFGFgv/BabO05uUtfp5sdhEs7Wiwioyn4FAF/kmRLrSkeOiFn7GDCHM5LzwScMk32ekX03/otSksGH4pGhHZe/HcFg+XFieJtJJRyG2mzfIwNQ7fHDn2mYeOffQ31gnih7HQ+X4ac6fMRyKHfDoZ9Hrk8cSWwZxjSM/Hc37zQPjy1w36maI37+5bnFgIFjY4PDdLT1mRjn5RdKocDRN50PynOG5dg7V2nNiOI/fgufFpSr8J2rGU0YDylwN3hKByH4lVn7OGU09xM2e1PHkJmZChlWSxvgrINa15V+kR9O0JF2ambPeSbFVsU/VnSe1B5OASWvfliTIGQKpCIUOyOunzp92MNjNn6qkKxZNled5uTUyMWOCqKFfquHQr5I8XOqrlds5ppR6gmUF7y6zeTguZKGu5EKa+ViNrflIlmaUj5fi1bJILgDRFloMgLHV8Gmm0lVGAnlzFrUlmC+EO8p8dariaeOnX8S76/ob5VzXkqDC9u6bnaz2mVZqKoRksZ2ajELZDUJZ6KBHlORyZzP9JeRoZp8yc6HKgBO538z0cHwoff20hNon66mLKLTsrAdZWBeNbFKkudKq4GBKkRiP/MfGAD0n9x6ZrCItMWpYAkD1yXRGX3yKjc1NAm/Dcubj/UlURJ7luQSVNuUiSWFpra1L3uyVuVALU6a92u0JcHzxUaOv2p9nrlig9N9AKs28V/yO2RWmIRWq4qe5ClH1oDUVY0vGfZdjQ+14kgaDnd/Mr5KlJxG1OkeNZTe0Rd50KhnVu5/uFpXYfbCNH+qCo2wKSjBwWOYtFcUn7sq15Ip/tDjsLqLMgbVX6n2uKiY9bRoamTTPurzwga4BkqIpJh56svQB1+t4hoNOVWlBpCpyvtqtY5f6Z/ubppWdKJJqGaPb48MvuFzRFYRleEzuibsdoUWjS0BUP91tb5syiMxzuMfXYh1PrO7OcVbQntilNVCBTM11qiRI7D721CDuEyJqyCX5jK+qr9M204ok0U7uhf6BuaRQ6eVUE+VFcEBy6kjKCm7v01G9e8rXaYEDU3y0lUv1V+WbkUxW5aGf1byZ7rDWkTuARy4qgf+7AFgPUPlX1cF2I8ffz+6QJ2XJsDmW7gjVuNcyWwyO2dZ2u7RKwBdGdDlDqBjt0E/2nj9Qht2tJJzXhB4ALpa3yoAXabn8gws4Gi0W2K0odq2JNRWRK3o9t8IuCSPURNArlSffRNp7vtVbvTnp4NcdWqlCXKOAQkqa4odEBwVwVHHqgA4ZqSjWDPGtGBtsh/cis2e8iKimY3HaN3+KBNHVuV0KZgLSAUkr5tosGpGTofFDs7KPf+5IxSYoN1OHcuGiXelaQJPikDG/QPt3IXMrjm/xV7e0rW4su3ADufKrs92oTsAkCkA/EOjGZuFQjVKXhKapSvl8nrjle/Y0nSXi/M1+ufg9/0EYAm/aV/RZ3l7HPhhcL5nC7yIANBjg3QYHaRcY5gKGIC7bwC7DqEzW0+Tus8OsW+GDt+w8gMdGhUAxj+qN9LGVwl7wEHo1mMYct3pCj0SHDYJ5UWtGpRpH93gFuzK/Wj3OgsWGrMSZXRNmReuURNgI+NgQ56ALquq00vjjroiJi4H3+uXswm5b33vt5MXPVWvO1Zk8wzYZbtUSIsaCB4VRATeUQEgb9ZO0sHtORo1zglPd4KqrvOhTwKFN3BqD+CUo+45OBv+fAkTfHvmnB5oA1FeVilVaCp0W7SV59sfoh7LsOLwOzDT2jH7Ag+qjqDVriqqsXvF4WTacoij2RQF5EUjHQp0ZP+wYpdj34MeETMuaAjadlShhD1YQgMy26YzsomeXaITVgB660Qkxk4+iXGeAZrpKi4XFyV3A41lM1kX5xw0E+OcNSyKaec6e70JABm/u5xTJe84svYlYZQXfamwAsYCNMHqDIh9ni5JmO24QZr6ZV7Y0M5vuCEF4MJQh3XHMsj2Y224m69v1JMWMwDZfiD9pnMlZPeGXDVjlEQVgA19qv/zlrMgpHTAdqyCPSflGUCUncuxTreRuW8iy/V0G7dxo4YEiwOyfk8uDmPQzic/A7LZnF6UqaKd7MHude5/mM8Xinakp9n9phB50CHuN7Vi6wZVSB75Bnmd1z+vNJpoB/3yVAaserCqsi+TlGnF/gEJua1yPlpl9ABkinISlgnPTuZfAiXtkBuzLLQ+Ei9fazSxjsxlYtZwYzE37jnZs2lYVu4fCHDYgy7/+UiAslA3Rjx014Q82u/3FCgAnBRmJd5h1BFPfNUDkrg3vbe7Kzd7EprNtWsFwCO2fhyPtC/wXxqRLgpi4r3oAQe+dm1ezKcLPYlL4Vbq5bnsV9bUuBlxKopbMiqLbrlykS/UCxl+UmoPYMWi3r63YW16J497Rql9Se7+/m0JC0AW+//HfXk3px7zzF0taUU8fj3I0STy6MRUD8Dav3R4/IoUfD4nqX1Q05LNVY/gAB694cT2enS5jfnWkYinXbIZyh8eH+s1RtFerHlBMB/f/6MzPg6ATe8ek9sN9r8+tgQwXBcW1/ijRamumSKcdXk1WgTj77bx+7Mgf/plUrFfjfWs4Wn9SwMep9/vjAOBX1EkkSfTvF1hJO7LpGRtiimvKk8hXyMl740Dwd2BfPplUvLXqcTVGpC8C4b5N97eFRyA/JH328n/xWsdRQI78TW7qP7kK67lQy/WlGjDlIgYTXh5LqlZSLBquHmzq5SPBTJ5g9Iv3I+1Z4FDAupZmLdcm3+Aw+3unf7TEN4OQKYP9U7Ln4ty617vK38qDMsb48ByeUjcqoS8CrZX39twBrFstRPzEYWQqJFYnjS9bGjS+76LfLS8LpFenrgfwD9QUQlGJTZJUILvsPjx1f8AbF7XS6/pFxIAAAAASUVORK5CYII=';
+      var LOGO_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">' +
+        '<rect width="80" height="80" rx="20" fill="#131926"/>' +
+        '<rect x="2" y="2" width="76" height="76" rx="18" stroke="#2563eb" stroke-opacity="0.5" stroke-width="2.5"/>' +
+        '<path d="M24 22H33V37L48 22H59L42 39L60 58H49L33 41V58H24V22Z" fill="url(#g)"/>' +
+        '<circle cx="56" cy="24" r="4" fill="#38bdf8"/>' +
+        '<defs><linearGradient id="g" x1="24" y1="22" x2="60" y2="58" gradientUnits="userSpaceOnUse">' +
+        '<stop stop-color="#38bdf8"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>' +
+        '</svg>'
+      );
 
       // Parse initial data & merge with localStorage
       var state = { apps: [] };
@@ -517,109 +489,6 @@
         }, 650);
       });
 
-
-      // ===== Efek tambahan: parallax (GSAP ScrollTrigger + Lenis), Motion untuk tombol dan ikon kartu =====
-      var reduceFx = false;
-      try { reduceFx = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* abaikan */ }
-      var hasMo = !!(window.Motion && window.Motion.animate) && !reduceFx;
-      function mo(target, kf, opt) { try { if (hasMo && target) return window.Motion.animate(target, kf, opt); } catch (e) { /* abaikan */ } return null; }
-      try {
-        if (window.gsap && window.ScrollTrigger && !reduceFx) {
-          gsap.registerPlugin(ScrollTrigger);
-          if (lenis) lenis.on('scroll', ScrollTrigger.update);
-        }
-      } catch (e) { /* abaikan */ }
-
-      // latar bergerak lambat saat scroll
-      function ensureBg() {
-        if (document.querySelector('.bgfx')) return;
-        var bg = document.createElement('div');
-        bg.className = 'bgfx'; bg.setAttribute('aria-hidden', 'true');
-        [['b1', '0.2'], ['b2', '-0.13'], ['b3', '0.34']].forEach(function (x) {
-          var i = document.createElement('i'); i.className = x[0]; i.setAttribute('data-p', x[1]); bg.appendChild(i);
-        });
-        document.body.insertBefore(bg, document.body.firstChild);
-      }
-      function bgTick() {
-        var y = lenis ? lenis.scroll : (window.pageYOffset || 0);
-        var bs = document.querySelectorAll('.bgfx i');
-        for (var i = 0; i < bs.length; i++) {
-          var p = parseFloat(bs[i].getAttribute('data-p')) || 0;
-          bs[i].style.transform = 'translate3d(0,' + Math.max(-340, Math.min(340, -y * p)).toFixed(1) + 'px,0)';
-        }
-        requestAnimationFrame(bgTick);
-      }
-      ensureBg();
-      if (!reduceFx) requestAnimationFrame(bgTick);
-
-      // parallax elemen bertanda data-par dan ikon kartu
-      function setupParallax() {
-        if (reduceFx || !window.gsap || !window.ScrollTrigger) return;
-        ScrollTrigger.getAll().forEach(function (k) { if (k.vars && k.vars.id === 'par') k.kill(); });
-        var els = document.querySelectorAll('[data-par]');
-        for (var i = 0; i < els.length; i++) {
-          var sp = parseFloat(els[i].getAttribute('data-par')) || 0;
-          gsap.killTweensOf(els[i], 'y');
-          gsap.to(els[i], { y: sp * 220, ease: 'none', scrollTrigger: { id: 'par', trigger: els[i].parentNode, start: 'top bottom', end: 'bottom top', scrub: true } });
-        }
-        var cards = document.querySelectorAll('.app-card .app-icon-box');
-        for (var c = 0; c < cards.length; c++) {
-          gsap.killTweensOf(cards[c], 'y');
-          gsap.fromTo(cards[c], { y: 8 }, { y: -8, ease: 'none', scrollTrigger: { id: 'par', trigger: cards[c].closest('.app-card'), start: 'top bottom', end: 'bottom top', scrub: true } });
-        }
-      }
-
-      // ikon yang belum selesai dimuat memakai shimmer
-      function iconSkeletons() {
-        var boxes = document.querySelectorAll('.app-icon-box');
-        for (var i = 0; i < boxes.length; i++) {
-          (function (box) {
-            var img = box.querySelector('img');
-            if (!img || (img.complete && img.naturalWidth)) return;
-            box.classList.add('skeleton-box');
-            var done = function () { box.classList.remove('skeleton-box'); };
-            img.addEventListener('load', done); img.addEventListener('error', done);
-          })(boxes[i]);
-        }
-      }
-
-      function afterRender() {
-        ensureBg();
-        iconSkeletons();
-        setupParallax();
-        try { if (window.ScrollTrigger) ScrollTrigger.refresh(); } catch (e) { /* abaikan */ }
-      }
-
-      // tombol: menekan mengecil, melepas memantul (Motion spring)
-      document.addEventListener('pointerdown', function (ev) {
-        var b = ev.target.closest && ev.target.closest('.btn-motion');
-        if (!b || !hasMo) return;
-        mo(b, { scale: 0.93 }, { duration: 0.1 });
-        var up = function () {
-          document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up);
-          var a = mo(b, { scale: 1 }, { type: 'spring', stiffness: 480, damping: 15 });
-          var clear = function () { b.style.transform = ''; };
-          try { if (a && a.then) a.then(clear, clear); } catch (e) { /* abaikan */ }
-          setTimeout(clear, 1500);
-        };
-        document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
-      });
-
-      // kartu: sorotan cahaya mengikuti kursor, ikon memantul (Motion spring)
-      var lastCard = null;
-      document.addEventListener('pointermove', function (ev) {
-        var c = ev.target.closest && ev.target.closest('.app-card');
-        if (c) {
-          var r = c.getBoundingClientRect();
-          c.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
-          c.style.setProperty('--my', (ev.clientY - r.top) + 'px');
-        }
-        if (ev.pointerType === 'touch' || c === lastCard) return;
-        if (lastCard) mo(lastCard.querySelector('.app-icon-box img'), { scale: 1, rotate: 0 }, { type: 'spring', stiffness: 300, damping: 16 });
-        if (c) mo(c.querySelector('.app-icon-box img'), { scale: 1.14, rotate: -4 }, { type: 'spring', stiffness: 320, damping: 13 });
-        lastCard = c;
-      });
-
       // Helper DOM Builder
       function h(tag, attrs) {
         var e = document.createElement(tag);
@@ -757,23 +626,6 @@
         });
       }
 
-      // Asal karya: buatan sendiri (By DZYX) atau APK developer lain (By Another Dev)
-      function devName(a) {
-        return a.dev || (a.origin === 'other' ? 'Another Dev' : 'DZYX Dev');
-      }
-      function originBadge(a) {
-        if (a && a.origin === 'other') {
-          return h('span', {
-            class: 'px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-violet-500/15 text-violet-300 border border-violet-500/35 shrink-0 whitespace-nowrap',
-            text: 'By Another Dev'
-          });
-        }
-        return h('span', {
-          class: 'px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-sky-500/15 text-sky-300 border border-sky-500/35 shrink-0 whitespace-nowrap',
-          text: 'By DZYX'
-        });
-      }
-
       // Kategori katalog (bisa lebih dari satu, ditulis dengan tanda +, mis. +Games+Tools)
       var CATS = [
         { id: 'GAMES', label: 'Games', title: 'Games', desc: 'Dibuka kuncinya, dioptimalkan, tanpa batas.' },
@@ -799,7 +651,6 @@
           else localStorage.removeItem(ADMIN_KEY);
         } catch (e) { /* abaikan */ }
         editing = null;
-        devEditing = false;
         loginModalOpen = false;
         render(true);
         toast(isOwner ? 'Mode Pemilik Aktif: Anda dapat mengelola aplikasi' : 'Keluar dari Mode Pemilik');
@@ -1795,10 +1646,7 @@
                 }),
                 statusBadge(a.status)
               ),
-              h('div', { class: 'flex items-center gap-2 mt-1 min-w-0' },
-                originBadge(a),
-                h('span', { class: 'text-xs text-slate-400 truncate', text: devName(a) })
-              ),
+              h('div', { class: 'text-xs text-slate-400 mt-0.5 truncate', text: a.dev || 'DZYX Dev' }),
               (function () {
                 var ri = ratingInfo(a);
                 return h('div', { class: 'flex items-center gap-1.5 mt-1.5 text-xs' },
@@ -1829,72 +1677,13 @@
         return card;
       }
 
-
-      // ===== Profil pengembang: hanya pemilik (mode pemilik aktif) yang bisa mengubah =====
-      var DEV_DEFAULT = {
-        name: 'DZYX Dev',
-        role: 'Pengembang Aplikasi Utilitas & Produktivitas Android',
-        bio: 'Fokus membangun alat Android ringan, bebas iklan mengganggu, dan mempermudah aktivitas harian pengguna langsung dari layar ponsel.'
-      };
-      var devEditing = false;
-      function devProfile() {
-        var p = (state && state.devProfile) || {};
-        return { name: p.name || DEV_DEFAULT.name, role: p.role || DEV_DEFAULT.role, bio: p.bio || DEV_DEFAULT.bio };
-      }
-      function saveDev() {
-        if (!isOwner) { toast('Hanya pemilik yang bisa mengubah', true); return; }
-        var g = function (id, max) { var x = document.getElementById(id); return x ? x.value.trim().slice(0, max) : ''; };
-        state.devProfile = { name: g('kxDevName', 80) || DEV_DEFAULT.name, role: g('kxDevRole', 140) || DEV_DEFAULT.role, bio: g('kxDevBio', 700) || DEV_DEFAULT.bio };
-        persistLocal();
-        devEditing = false;
-        if (publisher) { publish('#'); }
-        else { toast('Profil pengembang disimpan'); render(true); }
-      }
-      function buildDevCard() {
-        var p = devProfile();
-        var card = h('div', { class: 'gsap-card p-5 rounded-2xl bg-[#12151c] border border-white/[0.08] space-y-4' });
-        if (devEditing && isOwner) {
-          var inp = 'w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#0d1017] border border-white/10 text-sm text-white focus:outline-none focus:border-sky-400/60';
-          var field = function (label, id, el) { return h('label', { class: 'block space-y-1.5', for: id }, h('span', { class: 'text-xs font-semibold text-slate-400', text: label }), el); };
-          var nameI = h('input', { id: 'kxDevName', type: 'text', maxlength: '80', class: inp }); nameI.value = p.name;
-          var roleI = h('input', { id: 'kxDevRole', type: 'text', maxlength: '140', class: inp }); roleI.value = p.role;
-          var bioI = h('textarea', { id: 'kxDevBio', rows: '5', maxlength: '700', class: inp + ' leading-relaxed' }); bioI.value = p.bio;
-          card.appendChild(h('h2', { class: 'font-display font-bold text-lg text-white', text: 'Ubah profil pengembang' }));
-          card.appendChild(field('Nama', 'kxDevName', nameI));
-          card.appendChild(field('Peran singkat', 'kxDevRole', roleI));
-          card.appendChild(field('Deskripsi', 'kxDevBio', bioI));
-          card.appendChild(h('div', { class: 'flex items-center gap-2 flex-wrap' },
-            h('button', { type: 'button', id: 'kxDevSave', class: 'btn-motion btn-glow-blue px-4 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold', text: 'Simpan', onclick: saveDev }),
-            h('button', { type: 'button', id: 'kxDevCancel', class: 'btn-motion btn-glow-subtle px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 text-sm font-semibold', text: 'Batal', onclick: function () { devEditing = false; render(true); } }),
-            h('button', { type: 'button', id: 'kxDevReset', class: 'btn-motion px-4 py-2.5 rounded-xl text-slate-400 text-sm', text: 'Kembalikan bawaan', onclick: function () { nameI.value = DEV_DEFAULT.name; roleI.value = DEV_DEFAULT.role; bioI.value = DEV_DEFAULT.bio; } })
-          ));
-          return card;
-        }
-        card.appendChild(h('div', { class: 'flex items-center gap-4' },
-          h('img', { src: LOGO_SVG, alt: p.name, class: 'w-16 h-16 rounded-2xl border border-blue-500/30' }),
-          h('div', { class: 'min-w-0' },
-            h('h2', { class: 'font-display font-bold text-lg text-white', text: p.name }),
-            h('p', { class: 'text-xs text-slate-400', text: p.role }),
-            h('div', { class: 'flex items-center gap-2 mt-2 flex-wrap' },
-              h('span', { class: 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-500/15 text-blue-400 border border-blue-500/30', text: 'Verified Creator' }),
-              h('span', { class: 'px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-white/5 text-slate-300', text: state.apps.length + ' Rilis' })
-            )
-          )
-        ));
-        card.appendChild(h('p', { class: 'text-sm text-slate-300 leading-relaxed whitespace-pre-line', text: p.bio }));
-        if (isOwner) {
-          card.appendChild(h('button', { type: 'button', id: 'kxDevEdit', class: 'btn-motion btn-glow-subtle px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-200 text-xs font-semibold', text: 'Ubah deskripsi', onclick: function () { if (!isOwner) return; devEditing = true; render(true); } }));
-        }
-        return card;
-      }
-
       // HOME VIEW (Semua Aplikasi)
       function buildHome() {
         var wrap = h('main', { class: 'max-w-3xl mx-auto px-4 pt-5' });
         wrap.appendChild(buildBreadcrumb([{ label: t('apps') }]));
 
         wrap.appendChild(
-          h('div', { class: 'gsap-hero flex items-center gap-3.5 mb-5', 'data-par': '-0.1' },
+          h('div', { class: 'gsap-hero flex items-center gap-3.5 mb-5' },
             h('div', { class: 'w-11 h-11 rounded-xl bg-[#131824] border border-blue-500/25 flex items-center justify-center text-blue-500 shrink-0 shadow-lg shadow-blue-950/30' },
               svgIcon(ICONS.grid, 'w-5 h-5')
             ),
@@ -1949,7 +1738,25 @@
         }
 
         if (activeTab === 'dev') {
-          wrap.appendChild(buildDevCard());
+          wrap.appendChild(
+            h('div', { class: 'gsap-card p-5 rounded-2xl bg-[#12151c] border border-white/[0.08] space-y-4' },
+              h('div', { class: 'flex items-center gap-4' },
+                h('img', { src: LOGO_SVG, alt: 'DZYX Dev', class: 'w-16 h-16 rounded-2xl border border-blue-500/30' }),
+                h('div', null,
+                  h('h2', { class: 'font-display font-bold text-lg text-white', text: 'DZYX Dev' }),
+                  h('p', { class: 'text-xs text-slate-400', text: 'Pengembang Aplikasi Utilitas & Produktivitas Android' }),
+                  h('div', { class: 'flex items-center gap-2 mt-2' },
+                    h('span', { class: 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-500/15 text-blue-400 border border-blue-500/30', text: 'Verified Creator' }),
+                    h('span', { class: 'px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-white/5 text-slate-300', text: state.apps.length + ' Rilis' })
+                  )
+                )
+              ),
+              h('p', {
+                class: 'text-sm text-slate-300 leading-relaxed',
+                text: 'Fokus membangun alat Android ringan, bebas iklan mengganggu, dan mempermudah aktivitas harian pengguna langsung dari layar ponsel.'
+              })
+            )
+          );
           return wrap;
         }
 
@@ -2020,7 +1827,7 @@
 
         wrap.appendChild(
           h('div', { class: 'gsap-hero text-center space-y-3' },
-            h('img', { src: LOGO_SVG, alt: 'DZYX', 'data-par': '0.22', class: 'w-20 h-20 mx-auto rounded-3xl border border-blue-500/30 shadow-lg shadow-blue-900/30' }),
+            h('img', { src: LOGO_SVG, alt: 'DZYX', class: 'w-20 h-20 mx-auto rounded-3xl border border-blue-500/30 shadow-lg shadow-blue-900/30' }),
             h('h1', { class: 'font-display font-extrabold text-3xl text-white tracking-tight', text: 'DZYX' }),
             h('p', { class: 'text-sm text-slate-400 leading-relaxed max-w-md mx-auto', text: 'Tempat karya DZYX Dev: aplikasi Android (APK), alat bantu, dan game buatan sendiri. Semua dirangkum dalam satu katalog.' })
           )
@@ -2117,7 +1924,7 @@
         wrap.appendChild(buildBreadcrumb([{ label: 'Request & Pesan' }]));
 
         wrap.appendChild(
-          h('div', { class: 'gsap-hero flex items-center gap-3.5 mb-5', 'data-par': '-0.1' },
+          h('div', { class: 'gsap-hero flex items-center gap-3.5 mb-5' },
             h('div', { class: 'w-11 h-11 rounded-xl bg-[#131824] border border-blue-500/25 flex items-center justify-center text-blue-500 shrink-0' },
               svgIcon(ICONS.chat, 'w-5 h-5')
             ),
@@ -2243,7 +2050,7 @@
         wrap.appendChild(buildBreadcrumb([{ label: 'Pencarian' }]));
 
         wrap.appendChild(
-          h('div', { class: 'gsap-hero flex items-center gap-3.5 mb-5', 'data-par': '-0.1' },
+          h('div', { class: 'gsap-hero flex items-center gap-3.5 mb-5' },
             h('div', { class: 'w-11 h-11 rounded-xl bg-[#131824] border border-blue-500/25 flex items-center justify-center text-blue-500 shrink-0' },
               svgIcon(ICONS.search, 'w-5 h-5')
             ),
@@ -2657,7 +2464,13 @@
                   render(true);
                 }
               }
-            })
+            }),
+            isOwner ? h('button', {
+              type: 'button',
+              class: 'btn-motion ml-2 px-4 py-2.5 rounded-full bg-blue-900/40 border border-white/30 text-white font-bold text-xs inline-flex items-center gap-1.5',
+              text: 'Unduh index.html (untuk semua HP)',
+              onclick: downloadCatalogHtml
+            }) : null
           )
         );
 
@@ -2712,10 +2525,9 @@
             h('div', { class: 'min-w-0 flex-1' },
               h('div', { class: 'flex items-center gap-2.5 flex-wrap' },
                 h('h1', { class: 'font-display font-extrabold text-2xl sm:text-3xl text-white tracking-tight', text: a.name }),
-                statusBadge(a.status),
-                originBadge(a)
+                statusBadge(a.status)
               ),
-              h('p', { class: 'text-xs sm:text-sm text-slate-400 mt-1', text: devName(a) + (a.pkg ? ' • ' + a.pkg : '') }),
+              h('p', { class: 'text-xs sm:text-sm text-slate-400 mt-1', text: (a.dev || 'DZYX Dev') + (a.pkg ? ' • ' + a.pkg : '') }),
               a.tag ? h('p', { class: 'text-sm text-slate-300 mt-2.5 leading-relaxed', text: a.tag }) : null,
               buildRatingBox(a),
               h('div', { class: 'flex items-center gap-2 flex-wrap mt-3.5' },
@@ -2928,7 +2740,7 @@
         editing = base
           ? JSON.parse(JSON.stringify(base))
           : {
-              id: '', name: '', dev: 'DZYX Dev', origin: 'dzyx', rating: '', reviews: '0',
+              id: '', name: '', dev: 'DZYX Dev', rating: '', reviews: '0',
               tag: '', pkg: '', version: '1.0', date: new Date().toISOString().slice(0, 10),
               size: '', min: 'Android 7.0+', status: 'Rilis', desc: '',
               features: [], log: [], links: [], shots: [], icon: ''
@@ -3019,18 +2831,6 @@
           st.appendChild(o);
         });
 
-        var originSel = h('select', { id: 'kxOrigin', class: inputCls });
-        [['dzyx', 'By DZYX'], ['other', 'By Another Dev']].forEach(function (p) {
-          var o = h('option', { value: p[0], text: p[1] });
-          if (p[0] === (e.origin === 'other' ? 'other' : 'dzyx')) o.selected = true;
-          originSel.appendChild(o);
-        });
-        var devIn = h('input', { id: 'kxDev', type: 'text', value: e.origin === 'other' && e.dev ? e.dev : '', placeholder: 'Nama developer asli (opsional)', class: inputCls });
-        var devField = field('Developer asli', 'kxDev', devIn);
-        function syncOrigin() { devField.style.display = originSel.value === 'other' ? '' : 'none'; }
-        originSel.addEventListener('change', syncOrigin);
-        syncOrigin();
-
         if (!Array.isArray(e.cats)) e.cats = catList(e);
         var catSummary = h('div', { class: 'text-sm font-mono text-blue-400 min-h-[20px]' });
         var catRow = h('div', { class: 'flex flex-wrap gap-2' });
@@ -3071,10 +2871,6 @@
           h('div', { class: 'grid grid-cols-1 sm:grid-cols-2 gap-3.5' },
             field('Nama aplikasi', 'kxName', h('input', { id: 'kxName', type: 'text', value: e.name || '', placeholder: 'DZYX Asisten', class: inputCls })),
             field('Tagline singkat', 'kxTag', h('input', { id: 'kxTag', type: 'text', value: e.tag || '', placeholder: 'Deskripsi singkat 1 kalimat', class: inputCls }))
-          ),
-          h('div', { class: 'grid grid-cols-1 sm:grid-cols-2 gap-3.5' },
-            field('Karya', 'kxOrigin', originSel),
-            devField
           ),
           h('div', { class: 'grid grid-cols-1 sm:grid-cols-3 gap-3.5' },
             field('Package', 'kxPkg', h('input', { id: 'kxPkg', type: 'text', value: e.pkg || '', placeholder: 'id.dzyx.nama', class: inputCls })),
@@ -3145,8 +2941,6 @@
         if (!name) { toast('Isi nama aplikasi dulu', true); return; }
         e.name = name;
         e.tag = val('kxTag');
-        e.origin = val('kxOrigin') === 'other' ? 'other' : 'dzyx';
-        e.dev = e.origin === 'other' ? (val('kxDev') || 'Another Dev') : 'DZYX Dev';
         e.pkg = val('kxPkg');
         e.version = val('kxVer');
         e.date = val('kxDate');
@@ -3234,6 +3028,24 @@
           '<script id="app-script">' + js + '<\/script></body></html>';
       }
 
+      // Unduh seluruh katalog (termasuk aplikasi yang kamu tambah) sebagai index.html baru.
+      // Upload file ini ke hosting (mis. Cloudflare Pages) agar semua HP melihat isi yang sama.
+      function downloadCatalogHtml() {
+        var doc = buildDoc();
+        if (!doc) { toast('Gagal membuat file', true); return; }
+        var blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
+        var u = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = u;
+        a.download = 'index.html';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
+        toast('index.html terunduh. Upload ke hosting untuk semua HP.');
+      }
+
       function publish(go) {
         if (!publisher) return;
         var doc = buildDoc();
@@ -3304,7 +3116,6 @@
             { y: 0, opacity: 1, duration: 0.45, stagger: 0.07, ease: 'power3.out', delay: 0.05 }
           );
         }
-        try { afterRender(); } catch (e) { /* abaikan */ }
       }
 
       window.addEventListener('hashchange', function () {
